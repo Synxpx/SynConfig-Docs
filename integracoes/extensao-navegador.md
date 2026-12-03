@@ -90,7 +90,7 @@ Ferramenta de diagnóstico e reparo, com janela, no mesmo estilo do SynAgent Ins
 | Download | `https://github.com/Synxpx/synconfig-releases/releases/download/reparo-v1.0.0/SynReparo.exe` |
 | Reserva | `https://synconfig.taildc1e0c.ts.net/download/SynReparo.exe` |
 | Código | `synreparo/` (Tauri). O trabalho fica em `src-tauri/src/reparo.ps1`, que também roda sozinho no PowerShell. |
-| Relatório | `C:\ProgramData\SyngularIDeparo_extensao_<data>.log` |
+| Relatório | `C:\ProgramData\SyngularID\reparo_extensao_<data>.log` |
 
 ## Quando o navegador não reconhece o módulo
 
