@@ -8,7 +8,7 @@ Cada item traz o sintoma, a causa conhecida e o que fazer.
 
 **Sintoma:** a extensão de certificados diz que o módulo não está instalado, ou o sistema da AR não lista o certificado.
 
-**Ferramenta:** rode o **SynReparo** como administrador (`https://github.com/Synxpx/synconfig-releases/releases`, tag `reparo-v1.0.0`, ou `https://synconfig.taildc1e0c.ts.net/download/SynReparo.exe`). Ele confere tudo abaixo, mostra o que achou e corrige com um clique. O relatório fica em `C:\ProgramData\SyngularID\reparo_extensao_*.log`.
+**Ferramenta:** rode o **SynReparo** como administrador (`https://github.com/Synxpx/synconfig-releases/releases`, tag `reparo-v1.0.1`, ou `https://synconfig.taildc1e0c.ts.net/download/SynReparo.exe`). Ele confere tudo abaixo, mostra o que achou e corrige com um clique. O relatório fica em `C:\ProgramData\SyngularID\reparo_extensao_*.log`.
 
 **Causas possíveis:**
 

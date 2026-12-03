@@ -76,7 +76,7 @@ Esperado: as duas chaves apontando para `C:\ProgramData\Syngular\Sync Extension\
 
 ## SynReparo
 
-Ferramenta de diagnóstico e reparo, com janela, no mesmo estilo do SynAgent Instalador. Exige administrador. Ao abrir, faz o diagnóstico sem alterar nada; o botão **Reparar** corrige e, em seguida, confere de novo.
+Ferramenta de diagnóstico e reparo, com janela, no mesmo estilo do SynAgent Instalador. Exige administrador e a senha do Núcleo de Configuração & Segurança da Informação. Ao abrir, faz o diagnóstico sem alterar nada; o botão **Reparar** corrige e, em seguida, confere de novo.
 
 | Etapa | O que confere | O que corrige |
 |---|---|---|
@@ -87,7 +87,7 @@ Ferramenta de diagnóstico e reparo, com janela, no mesmo estilo do SynAgent Ins
 
 | Item | Valor |
 |---|---|
-| Download | `https://github.com/Synxpx/synconfig-releases/releases/download/reparo-v1.0.0/SynReparo.exe` |
+| Download | `https://github.com/Synxpx/synconfig-releases/releases/download/reparo-v1.0.1/SynReparo.exe` |
 | Reserva | `https://synconfig.taildc1e0c.ts.net/download/SynReparo.exe` |
 | Código | `synreparo/` (Tauri). O trabalho fica em `src-tauri/src/reparo.ps1`, que também roda sozinho no PowerShell. |
 | Relatório | `C:\ProgramData\SyngularID\reparo_extensao_<data>.log` |
