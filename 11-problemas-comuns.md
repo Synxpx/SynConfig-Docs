@@ -8,19 +8,18 @@ Cada item traz o sintoma, a causa conhecida e o que fazer.
 
 **Sintoma:** a extensão de certificados diz que o módulo não está instalado, ou o sistema da AR não lista o certificado.
 
-**Causas possíveis, da mais comum para a menos comum:**
+**Ferramenta:** rode o **SynReparo** como administrador (`https://github.com/Synxpx/synconfig-releases/releases`, tag `reparo-v1.0.0`, ou `https://synconfig.taildc1e0c.ts.net/download/SynReparo.exe`). Ele confere tudo abaixo, mostra o que achou e corrige com um clique. O relatório fica em `C:\ProgramData\SyngularIDeparo_extensao_*.log`.
 
+**Causas possíveis:**
+
+0. **O `cmd.exe` sumiu.** No Windows, o Chrome e o Edge abrem o módulo nativo por meio do `cmd.exe`. Sem ele, nenhum módulo abre e a extensão diz que o módulo não está instalado. Foi o caso da DESKTOP-PUAE84V em 03/12/2026: o `cmd.exe` tinha sido movido para o lugar do `Utilman.exe` (truque para entrar sem senha). Corrige com `sfc /scannow`; o SynReparo oferece essa opção.
 1. **O navegador estava aberto quando o módulo foi instalado.** O Chrome só procura o módulo ao iniciar. É preciso fechar todas as janelas, inclusive o Chrome em segundo plano (ícone perto do relógio).
 2. **O registro da máquina aponta para uma pasta que não existe mais.** O registro em HKLM (Chrome e Edge) aponta para `C:\ProgramData\Syngular\Sync Extension\nativemodule-chrome.json`, mas a pasta foi apagada ou não foi copiada. O módulo fica só na pasta de quem o reinstalou. Caso real: DESKTOP-PUAE84V, em 03/12/2026. A correção é copiar a pasta do módulo de `C:\Users\<conta>\AppData\Local\Syngular\Sync Extension` para `C:\ProgramData\Syngular\Sync Extension`.
 3. **O módulo ficou registrado só para o técnico.** O instalador registra no usuário que executou. Se a cópia para `C:\ProgramData` ou o registro em HKLM falharam (por exemplo, com o módulo em uso por um navegador aberto), o AGR não enxerga o módulo.
 4. **Módulo de versão diferente da esperada pela extensão.** A extensão é atualizada pela loja; o módulo, não. Máquinas configuradas antes de 02/12/2026 podem ter outra versão do módulo.
 5. **Antivírus bloqueando o `SyncNativeModule.exe`.**
 
-**O que fazer:**
-
-1. Rode a conferência de [Extensão de certificados](integracoes/extensao-navegador.md#conferir-numa-máquina);
-2. Se o registro em HKLM ou o executável faltarem, rode o SynConfig com só "Instalar Programas" ligado, com o navegador fechado;
-3. Feche o navegador por completo e abra de novo na conta do AGR.
+**O que fazer:** rode o SynReparo. Sem a janela (WebView2 ausente), o mesmo reparo roda pelo PowerShell como administrador com o arquivo `synreparo/src-tauri/src/reparo.ps1` do repositório.
 
 ## Duas contas para o mesmo AGR (com e sem acento)
 

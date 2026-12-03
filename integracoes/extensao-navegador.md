@@ -25,6 +25,10 @@ A extensão chama o host `com.syngular.syncextension` por *native messaging*. O 
 
 O valor padrão da chave aponta para um manifesto JSON. O manifesto diz qual executável abrir (`path`, relativo à pasta do manifesto) e quais extensões podem chamá-lo (`allowed_origins`, que deve conter `chrome-extension://nadhaiokakdabmikkhbamblflhohkago/`).
 
+### O navegador depende do cmd.exe
+
+No Windows, o Chrome e o Edge não executam o `SyncNativeModule.exe` diretamente: eles chamam `cmd.exe /d /c "<caminho do módulo>"`. Se o `cmd.exe` faltar ou estiver adulterado, nenhum módulo nativo abre, mesmo com o registro e os arquivos corretos.
+
 ## O que o SynConfig faz
 
 O instalador do módulo instala na pasta de **quem executa** (`%LOCALAPPDATA%\Syngular\Sync Extension\`) e registra só para esse usuário (HKCU). Quem executa é o técnico, então o AGR não enxergaria o módulo.
@@ -69,6 +73,24 @@ Get-Item 'C:\ProgramData\Syngular\Sync Extension\SyncNativeModule.exe' | Select-
 ```
 
 Esperado: as duas chaves apontando para `C:\ProgramData\Syngular\Sync Extension\nativemodule-chrome.json` (ou equivalente), manifesto com `allowed_origins` contendo o id da extensão, e o executável presente.
+
+## SynReparo
+
+Ferramenta de diagnóstico e reparo, com janela, no mesmo estilo do SynAgent Instalador. Exige administrador. Ao abrir, faz o diagnóstico sem alterar nada; o botão **Reparar** corrige e, em seguida, confere de novo.
+
+| Etapa | O que confere | O que corrige |
+|---|---|---|
+| Windows | `cmd.exe` presente e assinado; atalhos de acessibilidade da tela de login originais; cópias como `utilman1.exe` | Restaura arquivos do Windows com `sfc /scannow` (opcional, de 10 a 30 min) |
+| Navegador e extensão | Chrome e Edge instalados, extensão em cada conta, políticas que bloqueiam | — |
+| Registro do módulo | HKLM (Chrome e Edge) e HKCU de cada conta logada: manifesto existe, tem o executável e autoriza a extensão | Registra para todas as contas; repõe registros de conta quebrados |
+| Arquivos do módulo | Cópias válidas em `ProgramData` e nas pastas das contas; antivírus barrando | Copia para `C:\ProgramData\Syngular\Sync Extension`; sem cópia, baixa o 2.10.0 e confere o SHA-256 |
+
+| Item | Valor |
+|---|---|
+| Download | `https://github.com/Synxpx/synconfig-releases/releases/download/reparo-v1.0.0/SynReparo.exe` |
+| Reserva | `https://synconfig.taildc1e0c.ts.net/download/SynReparo.exe` |
+| Código | `synreparo/` (Tauri). O trabalho fica em `src-tauri/src/reparo.ps1`, que também roda sozinho no PowerShell. |
+| Relatório | `C:\ProgramData\SyngularIDeparo_extensao_<data>.log` |
 
 ## Quando o navegador não reconhece o módulo
 
