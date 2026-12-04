@@ -50,7 +50,7 @@ O SynConfig e a desconfiguração pedem uma senha de execução. Só o hash fica
 | Login do Docnuvem | `/opt/synconfig/cfg/docnuvem.json` | Dono root, modo 600 |
 | Credencial do Drive do servidor | `/opt/synconfig/cfg/drive.json` | Fora da pasta pública |
 | Senhas do Movidesk dos Responsáveis Técnicos, PIN do Certificado de Atributo | Banco, cifrados com `segredo.py` | Chave mestra em `/opt/synconfig/cfg/segredo.key` |
-| Sessão de Auditor do Sync | Banco | Renovada a cada ~45 min; o PIN do A3 nunca é guardado |
+| Token da sessão de Auditor do Sync (`access_token`) | Banco (tabela `ar_sessao`), cifrado com `segredo.py` | Mesma chave mestra; renovado a cada ~45 min; o PIN do A3 nunca é guardado |
 | Senha da cifra do backup | `/opt/synconfig/cfg/backup_senha.txt` | Modo 600; cópia obrigatória fora do servidor |
 | Certificado de assinatura de código | `signing\SyngularID_CodeSign.pfx` | Só na máquina de build |
 | Logins da página de pré-autorização dos Responsáveis Técnicos | `~/synconfig-kms/cofre/usuarios.json` | Só hash PBKDF2-SHA256 |

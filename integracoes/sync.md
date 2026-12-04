@@ -62,6 +62,8 @@ Corpo:
 
 Antes de guardar, o servidor testa o token chamando `GET /api/auth/personaldata` no Sync. Token recusado não é guardado.
 
+O token é gravado no banco (tabela `ar_sessao`) cifrado com `segredo.py`, a mesma cifra das senhas do Movidesk, e só é decifrado no momento de chamar o Sync. Nenhuma rota da API devolve o token: `GET /api/ar/sessao` e `GET /api/ar/estado` informam só se a sessão existe, o usuário, o perfil e o tempo restante.
+
 Resposta:
 
 ```json
