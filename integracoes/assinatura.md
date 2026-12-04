@@ -1,6 +1,6 @@
 # Assinatura do Controle de Serviço
 
-Atualizado em 03/12/2026
+Atualizado em 04/12/2026
 
 ## Visão geral
 
@@ -38,6 +38,84 @@ Foram descobertas testando, e o assinador não funciona sem elas.
 | 3 | Variável `DISPLAY` apontando para um servidor gráfico | Com o certificado pré-autorizado o módulo não mostra nada. Mesmo assim, com `DISPLAY` vazio ele derruba o processo (falha de segmentação) em vez de devolver erro. |
 
 Também não se deve chamar `C_GetMechanismList`: a chamada deixa o módulo em estado inválido. O problema se reproduz com o `pkcs11-tool` do OpenSC, então não é do nosso código.
+
+## Como a assinatura funciona no Linux
+
+O Syngular App Desktop é distribuído para Windows e Linux. No servidor, ele roda num contêiner Ubuntu 24.04 (`synconfig-kms`), instalado pelo pacote `SyngularAppDesktop.deb`. Ninguém opera esse aplicativo para assinar: quem assina é um programa nosso (`assinador`) que carrega a biblioteca PKCS#11 que vem dentro do pacote, `libbrykmspkcs11.so`. O aplicativo gráfico só é aberto quando um Responsável Técnico precisa cadastrar o certificado ou renovar a pré-autorização.
+
+### Processos do contêiner
+
+| Processo | Usuário | Função |
+|---|---|---|
+| `Xvfb :1` (1280x800) | root | Servidor gráfico virtual. A biblioteca PKCS#11 exige uma conexão X ativa, mesmo sem mostrar nada (ver exigência 3). |
+| `openbox` | `rt` | Gerenciador de janelas da tela virtual, sem botão de minimizar. |
+| `brykmspocket` | `rt` | O Syngular App Desktop. Mantém a conta do KMS e é onde a pré-autorização é feita. |
+| `painel.py` | root | Página de login da porta 6081, por onde o Responsável Técnico abre a tela. |
+| `trabalhador.py` | `rt` | Worker da fila: busca os documentos na API, chama o assinador e devolve o resultado. |
+| `x11vnc` + `websockify` (noVNC) | root | Sobem só quando alguém abre a tela pela página; caem ao fechar. |
+
+O worker e o aplicativo rodam como `rt` (uid 1500) porque a pré-autorização e o banco do KMS ficam em `/home/rt/.bry`. Rodando como root, a biblioteca procura em `/root/.bry`, não encontra a pré-autorização e fica aguardando credencial até o tempo limite.
+
+### Inicialização (`iniciar.sh`)
+
+1. Sobe o `Xvfb :1` e espera o socket `/tmp/.X11-unix/X1` existir;
+2. Sobe o `openbox` e o `brykmspocket` no display `:1`, como `rt`;
+3. Sobe o `painel.py` (porta 6081);
+4. Sobe o `trabalhador.py` como `rt`, com `DISPLAY=:1`, o endereço da API e a chave administrativa;
+5. Entra no laço de supervisão, a cada 20 segundos:
+   - se o `Xvfb` caiu, apaga o socket órfão, sobe de novo e reinicia o `brykmspocket` no display novo;
+   - se o `brykmspocket` caiu, sobe de novo;
+   - se a tela foi pedida (`/tmp/tela_pedida`) e o `x11vnc` caiu, sobe de novo;
+   - com a tela fechada, encerra janelas de erro do aplicativo (`brykmspocket --gui`) abertas há mais de 5 minutos.
+
+### Ciclo do worker (`trabalhador.py`)
+
+A cada 20 segundos, e sem pausa enquanto houver fila:
+
+1. Lê o banco do KMS (`/home/rt/.bry/cloud/kms/db.db`, somente leitura): tabela `chave_usuario` (certificados cadastrados) e `token_assinatura` (validade de cada pré-autorização);
+2. Roda `assinador --estado`, que faz uma assinatura de teste, e envia o resultado e as validades para `POST /api/assinatura/estado`. É daí que saem os avisos de vencimento no painel e no SynConfig;
+3. Busca até 5 documentos em `GET /api/assinatura/pendentes`;
+4. Para cada documento, grava o PDF em `/tmp` e roda `assinador <entrada.pdf> <saida.pdf> <AR> <Responsável Técnico>`, com tempo limite de 300 segundos;
+5. Devolve o PDF assinado, ou a mensagem de erro, em `POST /api/assinatura/{id}/resultado`.
+
+O assinador roda num grupo de processos próprio. Se passar do tempo limite, o worker encerra o grupo inteiro, o que fecha junto qualquer janela de erro que o aplicativo tenha aberto. O worker não guarda estado: a fila fica no banco da API.
+
+### Dentro do assinador: sequência PKCS#11
+
+O `assinador` é .NET 8 (`AssinadorCli`), com Pkcs11Interop para a interface PKCS#11 e iText 7 para o PDF.
+
+| # | Chamada | O que faz |
+|---|---|---|
+| 1 | `C_Initialize` com `CKF_OS_LOCKING_OK` | Carrega `/usr/local/lib/libbrykmspkcs11.so` em modo multithread |
+| 2 | `C_GetSlotList` (só com token presente) | Um slot por certificado cadastrado no aplicativo |
+| 3 | `C_OpenSession` (leitura) + `C_FindObjects` (`CKO_CERTIFICATE`) + `C_GetAttributeValue` (`CKA_VALUE`) | Lê o certificado de cada slot e escolhe o do Responsável Técnico do documento, pelo nome do titular (o CN no formato ICP-Brasil `NOME:CPF`) |
+| 4 | — | Confere se o titular do certificado é o Responsável Técnico do documento. Se não for, recusa sem assinar (código 5). |
+| 5 | Assinatura de teste (passos 8 a 10 sobre um hash fixo) | Confirma que a pré-autorização vale antes de mexer no PDF (código 3 se não valer) |
+| 6 | — | Localiza a célula "Assinatura responsável técnico" no PDF (código 4 se não achar) |
+| 7 | — | Abre o PDF em modo de acréscimo, desenha o carimbo visível e calcula o SHA-256 dos intervalos assinados; monta o `DigestInfo` (prefixo ASN.1 do SHA-256 + hash) |
+| 8 | `C_OpenSession` (leitura e escrita) + `C_Login(CKU_USER, PIN nulo)` | Com a pré-autorização válida, o login passa sem PIN e sem janela |
+| 9 | `C_FindObjects` (`CKO_PRIVATE_KEY`) | Localiza a chave privada do slot |
+| 10 | `C_SignInit(CKM_RSA_PKCS)` + `C_Sign(DigestInfo)` | A biblioteca envia a operação ao KMS da BRy e devolve a assinatura RSA (cerca de 0,2 s; 0,8 s contando a abertura) |
+| 11 | `C_Logout` | Fecha a sessão |
+| 12 | — | Monta a assinatura CMS (CAdES) com a cadeia da AC (`ac-syngularid-multipla.p7b`) e grava no PDF (PAdES) |
+
+A chave privada não sai do KMS em nenhum momento: a biblioteca envia o `DigestInfo` e recebe só o resultado da operação.
+
+O certificado é escolhido pelo nome do Responsável Técnico informado no documento. O `cofre.json` (ver "Qual certificado assina cada AR") só é usado quando o documento chega sem Responsável Técnico.
+
+### Códigos de saída do assinador
+
+| Código | Significado |
+|---|---|
+| 0 | Assinado (ou, com `--estado`, pré-autorização válida) |
+| 2 | Parâmetros inválidos |
+| 3 | Não é possível assinar agora: pré-autorização vencida ou KMS indisponível |
+| 4 | Célula de assinatura não localizada no PDF |
+| 5 | O certificado disponível não é do Responsável Técnico do documento; nada foi assinado |
+
+### Onde entra uma pessoa
+
+Só na pré-autorização (Etapa 1). O Responsável Técnico entra na página 6081, abre a tela virtual pelo navegador (noVNC), usa o Syngular App Desktop para autorizar o certificado e fecha a tela. A partir daí, durante a validade (1 semana no Linux), a assinatura acontece sem interação.
 
 ## O contêiner `synconfig-kms`
 
@@ -111,23 +189,7 @@ O servidor grava o documento na tabela `assinaturas` com status `pendente`, junt
 
 ## Etapa 3 — Assinatura
 
-O `trabalhador.py` roda dentro do contêiner, a cada 20 segundos (emenda os ciclos enquanto houver fila):
-
-1. Lê a validade da pré-autorização e informa a API (`POST /api/assinatura/estado`);
-2. Busca até 5 documentos pendentes (`GET /api/assinatura/pendentes`);
-3. Baixa cada PDF (`GET /api/assinatura/{id}/arquivo`);
-4. Chama `/opt/assinador/assinador` com o PDF e a AR;
-5. Devolve o assinado ou o erro (`POST /api/assinatura/{id}/resultado`).
-
-O worker não guarda estado. Se o contêiner cair, os documentos continuam na fila.
-
-O assinador (`AssinadorCli`, .NET 8, mesmo código da versão de teste para Windows em `assinador/TesteAssinaturaA4`) faz:
-
-1. Abre o PDF com iText 7 em **modo de acréscimo** (append), que preserva o conteúdo original byte a byte;
-2. Localiza a célula "Assinatura responsável técnico" do modelo e desenha o carimbo visível: logo ICP-Brasil, "Documento assinado digitalmente", nome do Responsável Técnico, data e hora, e `validar.iti.gov.br`;
-3. Calcula o SHA-256 dos intervalos do PDF e monta o `DigestInfo`;
-4. Pede ao módulo PKCS#11 a operação `CKM_RSA_PKCS` sobre o `DigestInfo`;
-5. Monta a assinatura CMS (CAdES) com a cadeia completa da AC, lida de `assinador/cadeia/ac-syngularid-multipla.p7b`, e grava no PDF (PAdES).
+O worker busca o documento na fila e chama o assinador, que assina pelo módulo PKCS#11. O passo a passo completo está em [Como a assinatura funciona no Linux](#como-a-assinatura-funciona-no-linux).
 
 ### Formato da assinatura
 
