@@ -32,13 +32,13 @@ Esta documentação cobre o sistema inteiro: o aplicativo, o agente, o servidor,
 | Google Drive | Guardar a pasta de evidências de cada máquina | API oficial | [google-drive.md](integracoes/google-drive.md) |
 | ClickUp | Achar a tarefa de configuração e concluir a subtarefa | API oficial | [clickup.md](integracoes/clickup.md) |
 | Movidesk | Abrir e concluir o chamado da configuração em nome do Responsável Técnico | Não oficial (interface web) | [movidesk.md](integracoes/movidesk.md) |
-| Assinatura (BRy) | Assinar o Controle de Serviço com o certificado do Responsável Técnico | Não oficial (aplicativo de mesa) | [assinatura.md](integracoes/assinatura.md) |
+| Assinatura (BRy) | Assinar o Controle de Serviço com o certificado do Responsável Técnico | Não oficial (Syngular App Desktop) | [assinatura.md](integracoes/assinatura.md) |
 | Extensão de certificados | Instalar a extensão e o módulo nativo no navegador do AGR | Instalação local | [extensao-navegador.md](integracoes/extensao-navegador.md) |
 | AnyDesk | Instalar, registrar o ID e aplicar a política de acesso | Instalação local | [anydesk.md](integracoes/anydesk.md) |
 | Conversor de PDF | Converter o Controle de Serviço de DOCX para PDF | Serviço próprio | [conversor-pdf.md](integracoes/conversor-pdf.md) |
 
 - **API oficial:** o fornecedor publica e mantém a API para integração.
-- **Não oficial:** a integração reproduz as requisições da interface web do fornecedor, ou usa o módulo do aplicativo de mesa. Não há contrato de API: uma mudança do lado do fornecedor pode interromper a integração sem aviso.
+- **Não oficial:** a integração reproduz as requisições da interface web do fornecedor ou usa o módulo PKCS#11 do Syngular App Desktop.
 
 ## Versões atuais
 

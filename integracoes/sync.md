@@ -6,7 +6,7 @@ Atualizado em 03/12/2026
 
 O Sync (`https://ar.syngularid.com.br`, chamado de "Sync" na operação) é onde cada equipamento usado por um AGR precisa estar cadastrado e **habilitado**. Quando o AGR tenta acessar o sistema a partir de uma máquina nova, o sistema cria um pedido de equipamento com o hardware daquela máquina. Alguém com perfil de **Auditor** precisa ligar o botão "Habilitado" desse pedido. Antes do SynConfig, isso era feito à mão.
 
-**Tipo de integração:** não oficial. O Sync não oferece API para integração; o servidor usa a mesma API interna (`/api`) da interface web, com uma sessão de Auditor aberta por login com certificado A3. Mudanças no Sync podem interromper a integração sem aviso.
+**Tipo de integração:** não oficial. O Sync não oferece API para integração; o servidor usa a mesma API interna (`/api`) da interface web, com uma sessão de Auditor aberta por login com certificado A3.
 
 O servidor do SynConfig faz essa liberação sozinho, usando uma **sessão de Auditor** que ele mantém aberta. Este guia explica como essa sessão nasce, como ela é mantida e como o servidor decide qual pedido pertence a qual máquina.
 
