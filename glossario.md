@@ -3,7 +3,7 @@
 | Termo | Significado |
 |---|---|
 | AC | Autoridade Certificadora |
-| AGR | Agente de Registro: quem atende o titular do certificado na AR. Também é o nome da conta limitada criada na máquina (`AGR-<NOME>`). |
+| AGR | Quem atende o titular do certificado na AR. Também é o nome da conta limitada criada na máquina (`AGR-<NOME>`). |
 | Agente | Serviço do Windows (`SyngularID.Agent`) que mantém a máquina em conformidade |
 | AR | Autoridade de Registro |
 | AR EXTERNA | Modo do SynConfig para certificado avulso de AR que não é do grupo |
@@ -25,9 +25,9 @@
 | Módulo nativo | `SyncNativeModule.exe`, que a extensão do navegador chama para usar o certificado |
 | PC_Admin | Conta administrativa local criada pela configuração |
 | PKCS#11 | Interface padrão para usar token e cartão criptográfico |
-| Pré-autorização | Permissão com prazo dada pelo RT para o certificado assinar sem pedir PIN |
+| Pré-autorização | Permissão com prazo dada pelo Responsável Técnico para o certificado assinar sem pedir PIN |
 | PSC | Prestador de Serviço de Confiança (aqui, `psc.syngularid.com.br`) |
-| RT | Responsável Técnico da AR; assina os Controles de Serviço |
-| Sessão de Auditor | Login no sistema da AR com perfil de Auditor, mantido pelo servidor para liberar equipamentos |
-| Sync | Nome usado na operação para o sistema da AR (`ar.syngularid.com.br`) |
+| Responsável Técnico | Assina os Controles de Serviço da AR |
+| Sessão de Auditor | Login no Sync com perfil de Auditor, mantido pelo servidor para liberar equipamentos |
+| Sync | Sistema de gestão da AR (`ar.syngularid.com.br`): inventário de equipamentos e cadastro dos AGRs |
 | Vigia | Tarefa agendada que avisa que a máquina está ligada e religa o agente |

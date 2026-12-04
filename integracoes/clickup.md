@@ -14,8 +14,8 @@ Cada solicitação de configuração chega no ClickUp (workspace CBSY) como uma 
 O SynConfig faz três coisas no ClickUp:
 
 1. **No início da configuração**, procura a tarefa do AGR. Se não achar, avisa o técnico.
-2. **Depois que o inventário está liberado** no sistema da AR, oferece concluir a subtarefa de configuração.
-3. **Ao concluir**, deixa como responsável só o RT da configuração e comenta mencionando quem agendou.
+2. **Depois que o inventário está liberado** no Sync, oferece concluir a subtarefa de configuração.
+3. **Ao concluir**, deixa como responsável só o Responsável Técnico da configuração e comenta mencionando quem agendou.
 
 O token do ClickUp nunca vai no executável. Ele fica no servidor, em `/opt/synconfig/cfg/extra.env` (`CLICKUP_TOKEN`), e todas as chamadas ao ClickUp saem do servidor.
 
@@ -50,7 +50,7 @@ A lista de tarefas fica em cache por 30 minutos no Redis (`synconfig:clickup:tar
 
 ## Etapa 2 — Quando oferecer a conclusão
 
-A subtarefa só pode ser concluída quando o equipamento **estiver** habilitado no sistema da AR, não importa por quem. Casos:
+A subtarefa só pode ser concluída quando o equipamento **estiver** habilitado no Sync, não importa por quem. Casos:
 
 | Caso | O que acontece |
 |---|---|
@@ -58,13 +58,13 @@ A subtarefa só pode ser concluída quando o equipamento **estiver** habilitado 
 | Equipamento já estava habilitado (por exemplo, pedido feito por outro AGR antes) | A máquina oferece concluir mesmo sem ter liberado nada |
 | Liberado pelo painel | O servidor conclui sozinho, em segundo plano. O AGR é lido do próprio pedido liberado (`required_at`), não de quem clicou. |
 
-Rota: `POST /api/clickup/concluir`. Antes de concluir, o servidor confere de novo, no sistema da AR, se o equipamento está habilitado.
+Rota: `POST /api/clickup/concluir`. Antes de concluir, o servidor confere de novo, no Sync, se o equipamento está habilitado.
 
 ## Etapa 3 — Responsável e menção
 
 Ao concluir a subtarefa de configuração:
 
-- **Responsável:** fica só o RT selecionado na configuração (`maquinas.rt_nome`). O corpo enviado remove os outros e adiciona o RT só se ele ainda não estiver lá. Remover e adicionar a mesma pessoa no mesmo pedido deixava a subtarefa sem responsável.
+- **Responsável:** fica só o Responsável Técnico selecionado na configuração (`maquinas.rt_nome`). O corpo enviado remove os outros e adiciona o Responsável Técnico só se ele ainda não estiver lá. Remover e adicionar a mesma pessoa no mesmo pedido deixava a subtarefa sem responsável.
 - **Comentário:** menciona quem agendou a configuração. Quem agendou vem dos convidados do evento `CONFIGURAÇÃO DE MÁQUINA (<AGR>)` da agenda de configurações. Apelidos que não casam por nome ficam em `AGENDA_APELIDOS` no `extra.env`.
 
 Menção no ClickUp não é texto. `@Fulano` escrito no comentário sai como texto e não notifica. O formato usado é o bloco:
@@ -73,7 +73,7 @@ Menção no ClickUp não é texto. `@Fulano` escrito no comentário sai como tex
 { "type": "tag", "user": { "id": 123456, "username": "..." }, "text": "@Nome" }
 ```
 
-Cada RT pode ter o próprio token, para que o comentário saia em nome dele (`CLICKUP_TOKENS_RT="NOME DO RT=pk_...;OUTRO=pk_..."` no `extra.env`). Sem token próprio, usa o padrão. Concluir e trocar responsável sempre usam o token padrão.
+Cada Responsável Técnico pode ter o próprio token, para que o comentário saia em nome dele (`CLICKUP_TOKENS_RT="NOME DO RT=pk_...;OUTRO=pk_..."` no `extra.env`). Sem token próprio, usa o padrão. Concluir e trocar responsável sempre usam o token padrão.
 
 Sem par confiável para quem agendou, o comentário não marca ninguém, a subtarefa é concluída mesmo assim e a máquina mostra uma janela pedindo a marcação à mão.
 

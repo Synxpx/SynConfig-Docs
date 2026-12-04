@@ -18,12 +18,12 @@ O painel recebe atualizações em tempo real por WebSocket (`/api/realtime/ws`):
 |---|---|---|
 | — | Painel | Central de operações: o que precisa de atenção agora (máquinas inconformes, agentes parados, documentos presos, pré-autorizações vencendo) |
 | Equipamentos | Inventário | Todas as máquinas, com filtros por AR, situação e conformidade. Abre o detalhe de cada máquina. |
-| | Liberação de Inventário | Sessão de Auditor do sistema da AR, pedidos pendentes, liberação manual |
+| | Liberação de Inventário | Sessão de Auditor do Sync, pedidos pendentes, liberação manual |
 | | Ações em massa | Enviar a mesma ação para várias máquinas, em lote, com acompanhamento e cancelamento |
-| Documentos | Assinatura | Fila de assinatura, estado do assinador, pré-autorização de cada RT, pausar e retomar, envios pendentes ao Drive e ao Docnuvem |
+| Documentos | Assinatura | Fila de assinatura, estado do assinador, pré-autorização de cada Responsável Técnico, pausar e retomar, envios pendentes ao Drive e ao Docnuvem |
 | | Controles | Eventos de software e de limpeza que aguardam Controle de Serviço; geração em lote |
 | | Certificado em Nuvem | Integração com o BRy Hub e o Certificado de Atributo (em implantação) |
-| Infra e integrações | APIs | Estado de cada integração (Docnuvem, Drive, ClickUp, Movidesk, sistema da AR, conversor) e cadastro de senhas por RT do Movidesk |
+| Infra e integrações | APIs | Estado de cada integração (Docnuvem, Drive, ClickUp, Movidesk, Sync, conversor) e cadastro de senhas por Responsável Técnico do Movidesk |
 | | Desempenho | Tempo de resposta por rota, requisições por segundo, consumo de rede |
 | | Backup | Situação das rotinas de backup do banco |
 | Administração | Auditoria | Log administrativo: quem fez o quê, quando e de onde |
@@ -36,7 +36,7 @@ Ao abrir uma máquina no inventário, o detalhe mostra abas:
 
 | Aba | Conteúdo |
 |---|---|
-| Visão geral | Identidade (hostname, AR, AGR, RT, serial), hardware, BitLocker (com a chave de recuperação), AnyDesk, quedas de rede |
+| Visão geral | Identidade (hostname, AR, AGR, Responsável Técnico, serial), hardware, BitLocker (com a chave de recuperação), AnyDesk, quedas de rede |
 | Usuários | Contas locais, situação (ativa, bloqueada), ações de conta |
 | Conformidade | Cada item com o estado lido pelo agente |
 | Prints | Evidências do Google Drive, fotos do equipamento, geração de Controle de Serviço |

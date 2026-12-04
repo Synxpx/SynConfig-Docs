@@ -6,7 +6,7 @@ Neste artigo você vai aprender a gerar, assinar e publicar uma versão nova do 
 
 ## Visão geral
 
-A frota se atualiza sozinha. Publicar uma versão é colocar o executável no GitHub e mudar o manifesto `latest.json` no servidor. O SynConfig confere o manifesto ao abrir; o agente confere no ciclo dele.
+As máquinas se atualizam sozinhas. Publicar uma versão é colocar o executável no GitHub e mudar o manifesto `latest.json` no servidor. O SynConfig confere o manifesto ao abrir; o agente confere no ciclo dele.
 
 | Peça | Onde fica |
 |---|---|
@@ -141,13 +141,13 @@ Compara manifesto, release do GitHub e arquivos locais (versão, tamanho e SHA-2
 
 Depois, faça o commit das mudanças de código e dos números de versão.
 
-## Liberar para poucas máquinas antes da frota
+## Liberar para poucas máquinas antes de todas
 
 Para testar numa máquina sem trocar o manifesto:
 
 1. Crie a release como **pré-lançamento** no GitHub;
 2. Envie à máquina de teste uma ação `executar_cmd` que baixe o executável, confira o SHA-256 e troque o agente;
-3. Acompanhe o painel. Com o resultado bom, publique o manifesto da frota.
+3. Acompanhe o painel. Com o resultado bom, publique o manifesto de todas as máquinas.
 
 ## Cuidados
 

@@ -87,7 +87,7 @@ Com as 9 categorias de auditoria ligadas, a máquina gera cerca de 51 MB de log 
 
 | Chamada | Quando |
 |---|---|
-| `wss://.../api/agente/ws?maquina_id=<id>` | Conexão permanente. Recebe só o aviso de que há comando. Ping a cada 25 s; reconexão com espera aleatória para que a frota não volte toda ao mesmo tempo. |
+| `wss://.../api/agente/ws?maquina_id=<id>` | Conexão permanente. Recebe só o aviso de que há comando. Ping a cada 25 s; reconexão com espera aleatória para que as máquinas não voltem todas ao mesmo tempo. |
 | `GET /api/agente/comandos/{maquina_id}` | A cada aviso e, por segurança, a cada 60 s |
 | `POST /api/agente/comandos/{cid}/resultado` | Ao terminar cada comando |
 | `POST /api/heartbeat` | A cada ciclo de conformidade |

@@ -4,7 +4,7 @@ Atualizado em 03/12/2026
 
 ## Visão geral
 
-O AnyDesk é o acesso remoto usado pela equipe de T.I. nas máquinas das ARs. O SynConfig instala o AnyDesk, registra o ID no servidor e aplica a política de acesso não supervisionado definida para cada AR.
+O AnyDesk é o acesso remoto usado pela equipe de T.I. nas máquinas dos AGRs. O SynConfig instala o AnyDesk, registra o ID no servidor e aplica a política de acesso não supervisionado definida para cada AR.
 
 ## Política de acesso
 

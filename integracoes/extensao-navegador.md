@@ -4,7 +4,7 @@ Atualizado em 03/12/2026
 
 ## Visão geral
 
-O AGR acessa o sistema da AR pelo navegador com o certificado digital. Para isso o navegador precisa de duas peças:
+O AGR acessa o Sync pelo navegador com o certificado digital. Para isso o navegador precisa de duas peças:
 
 | Peça | O que é |
 |---|---|

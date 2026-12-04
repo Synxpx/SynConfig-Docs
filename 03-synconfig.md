@@ -35,10 +35,10 @@ Na abertura, o aplicativo:
 
 | Campo | Obrigatório | Descrição |
 |---|---|---|
-| Tipo de conta | Sim | **AGR** (Agente de Registro), **CV** (analista da Central de Verificação, conta `CV-<NOME>`) ou **BACKUP CV** (computador reserva do setor, sem titular; cria a conta `CV-BACKUP`) |
-| Nome do AGR | Sim | Nome completo, com pelo menos 3 palavras. É usado para casar com o cadastro do sistema da AR e com a tarefa do ClickUp. O aplicativo sugere nomes do cadastro conforme você digita. |
+| Tipo de conta | Sim | **AGR**, **CV** (analista da Central de Verificação, conta `CV-<NOME>`) ou **BACKUP CV** (computador reserva do setor, sem titular; cria a conta `CV-BACKUP`) |
+| Nome do AGR | Sim | Nome completo, com pelo menos 3 palavras. É usado para casar com o cadastro do Sync e com a tarefa do ClickUp. O aplicativo sugere nomes do cadastro conforme você digita. |
 | Autoridade de Registro | Sim | Lista das ARs. **AR EXTERNA** é para certificado avulso: não cria conta, não troca de usuário e sobe só a chave do BitLocker para o Drive. |
-| Responsável Técnico | Sim | RT que vai assinar o Controle de Serviço. Se a pré-autorização dele estiver vencida ou ele não assinar hoje, o aplicativo avisa antes de configurar. |
+| Responsável Técnico | Sim | Responsável Técnico que vai assinar o Controle de Serviço. Se a pré-autorização dele estiver vencida ou ele não assinar hoje, o aplicativo avisa antes de configurar. |
 | Tipo de execução | Sim | **Configuração** ou **Auditoria Pré-Operacional** (ver abaixo) |
 
 ## Escolher o que será feito
@@ -97,7 +97,7 @@ Disponível para **AR EXTERNA**. Roda a configuração inteira e, em seguida, mo
 
 1. Informe o número do chamado do credenciamento no Movidesk. O aplicativo lê do chamado: nome da AR, responsável legal, endereço, modelo e serial do leitor biométrico e da webcam. Campos que não forem encontrados aparecem para preenchimento.
 2. Confira os campos e execute.
-3. O pacote `AUD PRE OP. AR <NOME>` sobe para o Drive em `ARs EXTERNAS / AUDITORIA PRE OPERACIONAL`, com prints, Controle de Serviço e o inventário (Anexo XIII). A assinatura do RT segue pela fila normal; a do gestor da AR fica em branco.
+3. O pacote `AUD PRE OP. AR <NOME>` sobe para o Drive em `ARs EXTERNAS / AUDITORIA PRE OPERACIONAL`, com prints, Controle de Serviço e o inventário (Anexo XIII). A assinatura do Responsável Técnico segue pela fila normal; a do gestor da AR fica em branco.
 
 ## Pré-autorizar programas
 
@@ -105,7 +105,7 @@ Aba própria. Serve para que o AGR, sem senha de administrador, abra um programa
 
 1. Escolha o executável (`.exe`);
 2. Informe o nome que aparecerá no atalho;
-3. Informe o RT e a senha de execução;
+3. Informe o Responsável Técnico e a senha de execução;
 4. Clique em pré-autorizar. O aplicativo marca o executável para rodar sem pedir elevação e libera a pasta do programa para o AGR gravar.
 
 Se o programa continuar pedindo senha (caso de programas que pedem elevação por conta própria, como o Veyon Configurator), use **"Ainda pede senha?"**. O modo administrador cria uma tarefa agendada que abre o programa como SYSTEM na tela do AGR. O executável é conferido pelo hash SHA-256 a cada abertura; se o programa for atualizado, é preciso pré-autorizar de novo. Esse modo leva cerca de 10 segundos para abrir o programa e não serve para programas que guardam dados no perfil do usuário.

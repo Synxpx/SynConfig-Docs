@@ -6,7 +6,7 @@ Cada item traz o sintoma, a causa conhecida e o que fazer.
 
 ## O navegador não reconhece o módulo da extensão
 
-**Sintoma:** a extensão de certificados diz que o módulo não está instalado, ou o sistema da AR não lista o certificado.
+**Sintoma:** a extensão de certificados diz que o módulo não está instalado, ou o Sync não lista o certificado.
 
 **Ferramenta:** rode o **SynReparo** como administrador (`https://github.com/Synxpx/synconfig-releases/releases`, tag `reparo-v1.0.1`, ou `https://synconfig.taildc1e0c.ts.net/download/SynReparo.exe`). Ele confere tudo abaixo, mostra o que achou e corrige com um clique. O relatório fica em `C:\ProgramData\SyngularID\reparo_extensao_*.log`.
 
@@ -79,13 +79,13 @@ Se não resolver, puxe o log em `C:\Program Files\SyngularID\Agent\log_execucao.
 
 ## "Pré-autorização vencida" no painel
 
-**O que fazer:** antes de pedir ao RT para renovar, confira o prazo na página de pré-autorização. O assinador mostra "vencida" para qualquer erro do dispositivo. Se estiver mesmo vencida, o RT renova pela página (ver [Assinatura](integracoes/assinatura.md#etapa-1--pré-autorização-do-rt)).
+**O que fazer:** antes de pedir ao Responsável Técnico para renovar, confira o prazo na página de pré-autorização. O assinador mostra "vencida" para qualquer erro do dispositivo. Se estiver mesmo vencida, o Responsável Técnico renova pela página (ver [Assinatura](integracoes/assinatura.md#etapa-1--pré-autorização-do-rt)).
 
 ## A janela de liberação de inventário não apareceu
 
 **Causas:**
 
-- o AGR ainda não acessou o sistema da AR pela máquina (o pedido só existe depois disso);
+- o AGR ainda não acessou o Sync pela máquina (o pedido só existe depois disso);
 - passaram mais de 3 horas desde o fim da configuração;
 - a sessão de Auditor não está carregada.
 

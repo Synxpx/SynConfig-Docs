@@ -4,9 +4,9 @@ Atualizado em 03/12/2026
 
 ## Visão geral
 
-Cada configuração pode gerar um chamado no Movidesk, aberto e concluído **em nome do RT** da configuração, com o tempo apontado. O técnico não precisa abrir o Movidesk.
+Cada configuração pode gerar um chamado no Movidesk, aberto e concluído **em nome do Responsável Técnico** da configuração, com o tempo apontado. O técnico não precisa abrir o Movidesk.
 
-A integração usa a própria interface web do Movidesk (login com e-mail e senha do RT), porque a ação e o tempo precisam sair no nome dele. O módulo é `servidor/api/movidesk.py`.
+A integração usa a própria interface web do Movidesk (login com e-mail e senha do Responsável Técnico), porque a ação e o tempo precisam sair no nome dele. O módulo é `servidor/api/movidesk.py`.
 
 ## Etapa 1 — Pergunta na máquina
 
@@ -18,13 +18,13 @@ A resposta vai para o servidor (`POST /api/configuracao/{id}/movidesk`). Com **S
 
 ## Etapa 2 — Abertura
 
-O servidor abre o chamado logado como o RT:
+O servidor abre o chamado logado como o Responsável Técnico:
 
 | Campo | Valor |
 |---|---|
 | Solicitante | Quem agendou a configuração (lido da agenda). Sem agendamento: `faleconosco@certifica.com.br` ("Certifica"). |
-| Responsável | O RT |
-| Texto | `Iniciando a configuração da máquina` / `NOME DA AGR:` / `AR:` / `PA:` (posto do AGR no cadastro do sistema da AR, ou "-") |
+| Responsável | O Responsável Técnico |
+| Texto | `Iniciando a configuração da máquina` / `NOME DA AGR:` / `AR:` / `PA:` (posto do AGR no cadastro do Sync, ou "-") |
 
 ## Etapa 3 — Conclusão
 
@@ -35,22 +35,22 @@ O chamado fica aguardando até a liberação do inventário. Depois dela, o serv
 
 Em AR EXTERNA (sem liberação), o texto é só `Finalizada a configuração da máquina`.
 
-## Senha de cada RT
+## Senha de cada Responsável Técnico
 
-A senha do Movidesk de cada RT fica no servidor, cifrada:
+A senha do Movidesk de cada Responsável Técnico fica no servidor, cifrada:
 
 | Item | Valor |
 |---|---|
 | Tabela | `movidesk_credenciais` (`rt_chave`, `email`, `senha_cifrada`, `ultimo_ok`, `ultimo_erro`) |
 | Cifra | `servidor/api/segredo.py`: HMAC-SHA256 com chaves derivadas (HKDF), cifra em fluxo e autenticação (encrypt-then-MAC) |
 | Chave mestra | `/opt/synconfig/cfg/segredo.key`, gerada uma vez, ou variável `MOVIDESK_CRED_KEY` |
-| Cadastro | Painel, seção APIs, cartão "Movidesk — senha por RT" |
+| Cadastro | Painel, seção APIs, cartão "Movidesk — senha por Responsável Técnico" |
 
 A cifra protege o banco e os backups. Não protege contra quem tem acesso ao servidor, porque a chave mora lá.
 
 Rotas: `GET /api/movidesk/credenciais` (lista sem senha), `POST` (grava e testa o login), `DELETE /api/movidesk/credenciais/{rt}`.
 
-⚠ O Movidesk permite uma sessão por usuário. O teste de login derruba a sessão do RT no navegador.
+⚠ O Movidesk permite uma sessão por usuário. O teste de login derruba a sessão do Responsável Técnico no navegador.
 
 ## Estados do chamado na configuração
 
@@ -59,8 +59,8 @@ Rotas: `GET /api/movidesk/credenciais` (lista sem senha), `POST` (grava e testa 
 | `abrir` | Aguardando abertura |
 | `aguardando_liberacao` | Aberto, esperando a liberação do inventário |
 | `fechar` | Pronto para concluir |
-| `sem_credencial` | O RT não tem senha cadastrada. Fica parado; os outros RTs seguem. Quando a senha é cadastrada, continua de onde parou. |
-| `senha_recusada` | A senha do RT foi recusada. A trava é por RT. |
+| `sem_credencial` | O Responsável Técnico não tem senha cadastrada. Fica parado; os outros Responsáveis Técnicos seguem. Quando a senha é cadastrada, continua de onde parou. |
+| `senha_recusada` | A senha do Responsável Técnico foi recusada. A trava é por Responsável Técnico. |
 
 ## Modo de operação
 

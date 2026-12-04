@@ -52,7 +52,7 @@ Não viram Controle:
 - componentes da Microsoft e do próprio Windows;
 - eventos descartados à mão no painel (`POST /api/software/eventos/{id}/descartar`).
 
-A geração é feita pelo painel, seção **Controles** (`POST /api/software/gerar-controles`), escolhendo o RT. O documento entra na mesma fila de assinatura.
+A geração é feita pelo painel, seção **Controles** (`POST /api/software/gerar-controles`), escolhendo o Responsável Técnico. O documento entra na mesma fila de assinatura.
 
 ## Controles de limpeza
 
@@ -64,4 +64,4 @@ Para AR EXTERNA, só a chave do BitLocker vai para o Drive, em `ARs EXTERNAS / B
 
 ## Assinatura
 
-Todo Controle é assinado com o certificado do RT da AR, com carimbo visível na célula de assinatura. Detalhes em [Assinatura](integracoes/assinatura.md).
+Todo Controle é assinado com o certificado do Responsável Técnico da AR, com carimbo visível na célula de assinatura. Detalhes em [Assinatura](integracoes/assinatura.md).

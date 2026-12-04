@@ -35,7 +35,7 @@ Modo atual (`AGENTE_TOKEN_MODO`): `exigir` — máquina que tem token só é ate
 
 ## Liberação de inventário
 
-A rota de liberação aceita a chave das máquinas, mas só para liberar a própria máquina, e o hardware comparado vem do banco, não do pedido. Liberar um equipamento pelo id exige chave de gerenciamento. Carregar a sessão de Auditor exige chave de administrador. Ver [Sistema da AR](integracoes/sistema-da-ar.md).
+A rota de liberação aceita a chave das máquinas, mas só para liberar a própria máquina, e o hardware comparado vem do banco, não do pedido. Liberar um equipamento pelo id exige chave de gerenciamento. Carregar a sessão de Auditor exige chave de administrador. Ver [Sync](integracoes/sync.md).
 
 ## Senha de execução
 
@@ -46,18 +46,18 @@ O SynConfig e a desconfiguração pedem uma senha de execução. Só o hash fica
 | Segredo | Local | Proteção |
 |---|---|---|
 | Chaves da API | Variáveis de ambiente do contêiner | Só no servidor |
-| Token do ClickUp, configuração do Movidesk, sistema da AR, BRy | `/opt/synconfig/cfg/extra.env` | Arquivo no servidor |
+| Token do ClickUp, configuração do Movidesk, Sync, BRy | `/opt/synconfig/cfg/extra.env` | Arquivo no servidor |
 | Login do Docnuvem | `/opt/synconfig/cfg/docnuvem.json` | Dono root, modo 600 |
 | Credencial do Drive do servidor | `/opt/synconfig/cfg/drive.json` | Fora da pasta pública |
-| Senhas do Movidesk dos RTs, PIN do Certificado de Atributo | Banco, cifrados com `segredo.py` | Chave mestra em `/opt/synconfig/cfg/segredo.key` |
-| Sessão de Auditor do sistema da AR | Banco | Renovada a cada ~45 min; o PIN do A3 nunca é guardado |
+| Senhas do Movidesk dos Responsáveis Técnicos, PIN do Certificado de Atributo | Banco, cifrados com `segredo.py` | Chave mestra em `/opt/synconfig/cfg/segredo.key` |
+| Sessão de Auditor do Sync | Banco | Renovada a cada ~45 min; o PIN do A3 nunca é guardado |
 | Senha da cifra do backup | `/opt/synconfig/cfg/backup_senha.txt` | Modo 600; cópia obrigatória fora do servidor |
 | Certificado de assinatura de código | `signing\SyngularID_CodeSign.pfx` | Só na máquina de build |
-| Logins da página de pré-autorização dos RTs | `~/synconfig-kms/cofre/usuarios.json` | Só hash PBKDF2-SHA256 |
+| Logins da página de pré-autorização dos Responsáveis Técnicos | `~/synconfig-kms/cofre/usuarios.json` | Só hash PBKDF2-SHA256 |
 
 A chave mestra do `segredo.py` protege o banco e os backups. Quem tem acesso ao servidor tem acesso à chave.
 
-## Na máquina da AR
+## Na máquina do AGR
 
 | Controle | Como |
 |---|---|

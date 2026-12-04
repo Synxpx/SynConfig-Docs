@@ -21,11 +21,11 @@ Neste artigo você vai ver onde cada parte do sistema roda, como elas se comunic
  └───────────────────────────┘                │ Painel (TanStack Start, porta 3000)  │
                                               └──────────────────────────────────────┘
                                                  │  saídas para terceiros:
-                                                 │  Sistema da AR, Docnuvem, Google
-                                                 │  Drive, ClickUp, Movidesk, BRy
+                                                 │  Sync, Docnuvem, Google Drive,
+                                                 │  ClickUp, Movidesk, BRy
 ```
 
-## Na máquina da AR
+## Na máquina do AGR
 
 ### SynConfig
 
@@ -70,14 +70,14 @@ Configurações e segredos ficam fora das imagens, em `/opt/synconfig/cfg/` (mon
 
 ## Endereços públicos
 
-O servidor não tem IP público nem domínio próprio. Ele é publicado pelo **Tailscale Funnel**, que dá um endereço HTTPS fixo com certificado automático. As máquinas das ARs acessam pela internet comum; não é preciso instalar Tailscale nelas.
+O servidor não tem IP público nem domínio próprio. Ele é publicado pelo **Tailscale Funnel**, que dá um endereço HTTPS fixo com certificado automático. As máquinas dos AGRs acessam pela internet comum; não é preciso instalar Tailscale nelas.
 
 | Endereço | Aponta para | Uso |
 |---|---|---|
 | `https://synconfig.taildc1e0c.ts.net` | API (8080) | Agentes, SynConfig, manifesto de atualização |
 | `https://synconfig.taildc1e0c.ts.net:8443` | Painel (3000) | Painel web |
 | `https://synconfig.taildc1e0c.ts.net:8443/apisyn` | API (8080) | Caminho alternativo da API |
-| `https://synconfig.taildc1e0c.ts.net:10000` | Assinador (6081) | Tela de pré-autorização dos RTs |
+| `https://synconfig.taildc1e0c.ts.net:10000` | Assinador (6081) | Tela de pré-autorização dos Responsáveis Técnicos |
 | `https://synconfig.taildc1e0c.ts.net:10000/apisyn` | API (8080) | Caminho alternativo da API |
 
 Os executáveis não são baixados do servidor. Eles ficam no GitHub (`Synxpx/synconfig-releases`), que entrega na velocidade da rede da AR. O servidor guarda só o manifesto que diz qual versão vale e de onde baixar. Ver [Publicação de versão](09-publicacao.md).
@@ -101,7 +101,7 @@ O WebSocket leva só o aviso, nunca o comando. Assim o caminho que executa açõ
 | Agente | 1 vez por dia | Lista os programas instalados e periféricos |
 | Agente | a cada 60 s | Confere atualizadores vigiados (ver [Agente](04-agente.md)) |
 | Vigia | a cada 10 min | Sinal de máquina ligada; religa o serviço do agente |
-| API | a cada 5 min | Alertas, limpeza de registros antigos, validação de desinstalações, renovação da sessão do sistema da AR |
+| API | a cada 5 min | Alertas, limpeza de registros antigos, validação de desinstalações, renovação da sessão do Sync |
 | API | contínuo | Fila de assinatura, envio ao Docnuvem e ao Drive, ciclo do Movidesk |
 | Host | 07:00 e 18:00 | Backup do banco com cópia cifrada no Google Drive |
 | Host | 02:00 | Backup local do banco |

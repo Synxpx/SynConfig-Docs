@@ -180,8 +180,8 @@ Organizadas por assunto. Coluna **Nível**: E = escrita, L = leitura, G = gerenc
 | GET | `/api/assinatura/drive-pendentes` e `/docnuvem-pendentes` | L | Assinados que não chegaram ao destino |
 | POST | `/api/assinatura/docnuvem-reenfileirar` | G | Devolve à fila do Docnuvem |
 | POST | `/api/assinatura/{id}/drive-dispensar` e `/drive-reativar` | G | Dispensa a pasta do Drive |
-| GET | `/api/responsaveis-tecnicos` | L | RTs que podem assinar |
-| GET | `/api/rt/situacao` | qualquer | O RT assina hoje? |
+| GET | `/api/responsaveis-tecnicos` | L | Responsáveis Técnicos que podem assinar |
+| GET | `/api/rt/situacao` | qualquer | O Responsável Técnico assina hoje? |
 | POST | `/api/converter/forms/{rota}` | E | Conversão de PDF (ver [Conversor](integracoes/conversor-pdf.md)) |
 
 ### Software e limpeza
@@ -211,7 +211,7 @@ Organizadas por assunto. Coluna **Nível**: E = escrita, L = leitura, G = gerenc
 | GET/POST | `/api/maquinas/{id}/fotos-equipamento` | qualquer / G | Fotos do equipamento |
 | POST | `/api/maquinas/{id}/drive-pasta` | G | Cria a pasta no Drive |
 
-### Sistema da AR, ClickUp e pendências
+### Sync, ClickUp e pendências
 
 | Método | Rota | Nível | Descrição |
 |---|---|---|---|
@@ -223,7 +223,7 @@ Organizadas por assunto. Coluna **Nível**: E = escrita, L = leitura, G = gerenc
 | GET | `/api/ar/agrs` e `/api/ar/agr-por-nome` | E/G | Cadastro de AGRs |
 | GET | `/api/ar/pendente-desta-maquina` | E/G | Já há pedido desta máquina? |
 | GET | `/api/ar/equipamento-liberado` | E/G | O equipamento já está habilitado? |
-| POST | `/api/ar/liberar` | E/G | Libera (ver [Sistema da AR](integracoes/sistema-da-ar.md)) |
+| POST | `/api/ar/liberar` | E/G | Libera (ver [Sync](integracoes/sync.md)) |
 | GET | `/api/clickup/tarefa-do-agr` | E | Tarefa do AGR |
 | GET | `/api/clickup/subtarefa-de-configuracao` | E/G | Subtarefa de configuração |
 | POST | `/api/clickup/concluir` | E/G | Conclui a subtarefa |
@@ -234,7 +234,7 @@ Organizadas por assunto. Coluna **Nível**: E = escrita, L = leitura, G = gerenc
 
 | Método | Rota | Nível | Descrição |
 |---|---|---|---|
-| GET/POST | `/api/movidesk/credenciais` | L / G | Senhas dos RTs (nunca devolve a senha) |
+| GET/POST | `/api/movidesk/credenciais` | L / G | Senhas dos Responsáveis Técnicos (nunca devolve a senha) |
 | DELETE | `/api/movidesk/credenciais/{rt}` | G | Remove |
 | POST | `/api/movidesk/teste` | A | Abre e fecha um chamado de teste |
 | GET | `/api/auditoria/chamado/{numero}` | E | Dados do chamado para a Auditoria Pré-Operacional |
@@ -261,10 +261,10 @@ Organizadas por assunto. Coluna **Nível**: E = escrita, L = leitura, G = gerenc
 
 | Método | Rota | Nível | Descrição |
 |---|---|---|---|
-| POST | `/api/synnuvem/atributo/iniciar` | G | Cria o Certificado de Atributo do RT e devolve o link do QR Code |
-| POST | `/api/synnuvem/atributo/{rt}/token` | G | Emite ou renova o token do RT |
-| GET | `/api/synnuvem/atributo` | A | Estado dos RTs (CPF mascarado, sem PIN nem token) |
-| DELETE | `/api/synnuvem/atributo/{rt}` | G | Remove o RT |
+| POST | `/api/synnuvem/atributo/iniciar` | G | Cria o Certificado de Atributo do Responsável Técnico e devolve o link do QR Code |
+| POST | `/api/synnuvem/atributo/{rt}/token` | G | Emite ou renova o token do Responsável Técnico |
+| GET | `/api/synnuvem/atributo` | A | Estado dos Responsáveis Técnicos (CPF mascarado, sem PIN nem token) |
+| DELETE | `/api/synnuvem/atributo/{rt}` | G | Remove o Responsável Técnico |
 | POST | `/api/synnuvem/assinar-teste` | A | Assina um PDF de teste pelo Hub |
 | GET | `/api/synnuvem/callbacks` | A | Últimos retornos do PSC |
 

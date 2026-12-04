@@ -2,7 +2,7 @@
 
 Atualizado em 03/12/2026
 
-Neste artigo você vai aprender a operar o servidor: acessar, publicar a API, o painel e o assinador, conferir o backup e recuperar o acesso quando a frota fica sem servidor.
+Neste artigo você vai aprender a operar o servidor: acessar, publicar a API, o painel e o assinador, conferir o backup e recuperar o acesso quando as máquinas ficam sem servidor.
 
 ## O equipamento
 
@@ -70,7 +70,7 @@ python servidor/definir_variavel_extra.py NOME valor
 | `CLICKUP_TOKEN`, `CLICKUP_TOKENS_RT` | ClickUp |
 | `AGENDA_APELIDOS` | Pares de e-mail da agenda que não casam por nome |
 | `MOVIDESK_MODO`, `MOVIDESK_MINUTOS_MINIMO`, `MOVIDESK_SOLICITANTE_SEM_AGENDA` | Movidesk |
-| `SYNC_CONSULTAS`, `SYNC_INDICE_EQUIPAMENTOS` | Interruptores do sistema da AR |
+| `SYNC_CONSULTAS`, `SYNC_INDICE_EQUIPAMENTOS` | Interruptores do Sync |
 | `AGENTE_TOKEN_MODO` | `aprender`, `exigir` ou `desligado` (token por máquina) |
 | `CONVERSOR_TOKEN` | Rota de conversão com token na URL |
 | `SYNNUVEM_*` | BRy Hub e PSC |
@@ -82,7 +82,7 @@ python servidor/definir_variavel_extra.py NOME valor
 | Chave | Efeito |
 |---|---|
 | `agente_intervalo_min` | Intervalo do ciclo de conformidade (padrão 30, mínimo 5) |
-| `agente_ws` | Liga o WebSocket para a frota inteira |
+| `agente_ws` | Liga o WebSocket para todas as máquinas |
 | `agente_ws_maquinas` | Lista de máquinas com WebSocket, para testes |
 | `comando_intervalo_seg` / `comando_intervalo_lento_seg` | Sondagem sem WebSocket / com WebSocket |
 
@@ -134,7 +134,7 @@ pg_restore -d synconfig_sql --clean --if-exists X.dump
 
 Restauração simulada a partir do Drive feita e aprovada em 17/08/2026.
 
-## Quando a frota fica sem servidor
+## Quando as máquinas ficam sem servidor
 
 O procedimento completo está no repositório, em `servidor/QUANDO_A_FROTA_FICA_SEM_SERVIDOR.md`. Resumo:
 

@@ -1,14 +1,14 @@
-# Sistema da AR (Sync) — liberação de inventário
+# Sync — liberação de inventário
 
 Atualizado em 03/12/2026
 
 ## Visão geral
 
-O sistema da AR (`https://ar.syngularid.com.br`, chamado de "Sync" na operação) é onde cada equipamento usado por um AGR precisa estar cadastrado e **habilitado**. Quando o AGR tenta acessar o sistema a partir de uma máquina nova, o sistema cria um pedido de equipamento com o hardware daquela máquina. Alguém com perfil de **Auditor** precisa ligar o botão "Habilitado" desse pedido. Antes do SynConfig, isso era feito à mão.
+O Sync (`https://ar.syngularid.com.br`, chamado de "Sync" na operação) é onde cada equipamento usado por um AGR precisa estar cadastrado e **habilitado**. Quando o AGR tenta acessar o sistema a partir de uma máquina nova, o sistema cria um pedido de equipamento com o hardware daquela máquina. Alguém com perfil de **Auditor** precisa ligar o botão "Habilitado" desse pedido. Antes do SynConfig, isso era feito à mão.
 
 O servidor do SynConfig faz essa liberação sozinho, usando uma **sessão de Auditor** que ele mantém aberta. Este guia explica como essa sessão nasce, como ela é mantida e como o servidor decide qual pedido pertence a qual máquina.
 
-O sistema da AR não tem documentação pública da API. Os endereços abaixo foram levantados do próprio aplicativo web (Angular) e conferidos em produção.
+O Sync não tem documentação pública da API. Os endereços abaixo foram levantados do próprio aplicativo web (Angular) e conferidos em produção.
 
 O fluxo tem 4 etapas:
 
@@ -19,7 +19,7 @@ O fluxo tem 4 etapas:
 
 ## Por que o login não é feito pelo servidor
 
-O login no sistema da AR é por certificado digital. A chamada de login (`POST /api/auth/certificate`) exige, além da assinatura do desafio, um campo `equipment_security_token`. Esse valor só é produzido pelo **módulo nativo** da extensão de certificados (`com.syngular.syncextension`), que existe só para Windows. Os pacotes para Linux citados pelo fornecedor respondem 404.
+O login no Sync é por certificado digital. A chamada de login (`POST /api/auth/certificate`) exige, além da assinatura do desafio, um campo `equipment_security_token`. Esse valor só é produzido pelo **módulo nativo** da extensão de certificados (`com.syngular.syncextension`), que existe só para Windows. Os pacotes para Linux citados pelo fornecedor respondem 404.
 
 Por isso o login acontece numa máquina Windows, com o token A3 de Auditor conectado. Tudo o que vem depois do login é uma chamada comum com `Authorization: Bearer <token>`, e isso o servidor consegue fazer.
 
@@ -36,7 +36,7 @@ Por isso o login acontece numa máquina Windows, com o token A3 de Auditor conec
    ```
 
 4. No painel do SynConfig, na seção **Liberação**, cole o token em **Carregar sessão** e confirme;
-5. **Feche a aba do sistema da AR.** Se a aba continuar aberta, o próprio navegador renova a sessão e invalida a cópia que o servidor recebeu.
+5. **Feche a aba do Sync.** Se a aba continuar aberta, o próprio navegador renova a sessão e invalida a cópia que o servidor recebeu.
 
 O painel chama:
 
@@ -58,7 +58,7 @@ Corpo:
 | `access_token` | Sim | Token copiado do navegador. Também é aceito o JSON inteiro do `localStorage`. |
 | `token_ttl` | Não | Validade em minutos. Ignorado quando o próprio token traz o vencimento (`exp`). |
 
-Antes de guardar, o servidor testa o token chamando `GET /api/auth/personaldata` no sistema da AR. Token recusado não é guardado.
+Antes de guardar, o servidor testa o token chamando `GET /api/auth/personaldata` no Sync. Token recusado não é guardado.
 
 Resposta:
 
@@ -73,7 +73,7 @@ Resposta:
 
 ## Etapa 2 — Manter a sessão viva
 
-A sessão do sistema da AR dura cerca de 60 minutos. O relógio no canto da tela do sistema chama `GET /api/auth/refresh`, que devolve um token novo sem assinar nada. O servidor faz a mesma chamada:
+A sessão do Sync dura cerca de 60 minutos. O relógio no canto da tela do sistema chama `GET /api/auth/refresh`, que devolve um token novo sem assinar nada. O servidor faz a mesma chamada:
 
 - o ciclo de manutenção da API roda a cada 5 minutos;
 - quando faltam menos de 15 minutos para vencer (`AR_RENOVAR_ANTES_MIN`), renova;
@@ -101,7 +101,7 @@ Consultar o estado:
 | Campo | Descrição |
 |---|---|
 | `viva` | Sessão dentro do prazo e não recusada. É este campo que o painel usa, não o relógio. |
-| `recusada` | O sistema da AR recusou a sessão. Acontece quando alguém usa o mesmo login no navegador e a sessão é trocada do lado deles. É preciso carregar de novo. |
+| `recusada` | O Sync recusou a sessão. Acontece quando alguém usa o mesmo login no navegador e a sessão é trocada do lado deles. É preciso carregar de novo. |
 | `minutos_restantes` | Tempo até vencer. Uma sessão recusada pode continuar "no prazo" e não funcionar. |
 
 Renovar na hora, pelo painel: `POST /api/ar/sessao/renovar`.
@@ -147,7 +147,7 @@ Corpo:
 | Parâmetro | Obrigatório | Descrição |
 |---|---|---|
 | `maquina_id` | Sim, ou `equipamento_id` | Identificador da máquina no SynConfig. É o que a própria máquina usa. |
-| `equipamento_id` | Não | Id do pedido no sistema da AR, para liberar à mão. Exige token de gerenciamento; o token das máquinas é recusado. |
+| `equipamento_id` | Não | Id do pedido no Sync, para liberar à mão. Exige token de gerenciamento; o token das máquinas é recusado. |
 | `simular` | Não | `true` faz o casamento e diz o que seria liberado, sem liberar |
 
 O servidor liga o "Habilitado" com:
@@ -162,12 +162,12 @@ Respostas de recusa:
 |---|---|
 | 409 | O hardware da máquina ainda não foi reportado, ou o hardware enviado contradiz o do banco |
 | 404 | Nenhum pedido pendente casa com a máquina (o texto diz se é porque o AGR ainda não tentou acessar ou porque o hardware não bate) |
-| 502 | O sistema da AR não respondeu ou recusou a chamada |
+| 502 | O Sync não respondeu ou recusou a chamada |
 | 503 | Não foi possível confirmar a AR dos pedidos; nada foi liberado |
 
 ## Quando a liberação é oferecida
 
-No fim da configuração, o SynConfig pergunta se deve liberar o inventário. A janela aparece **na sessão do AGR**, depois da troca de usuário, porque o pedido só existe depois que o AGR acessa o sistema da AR a partir da máquina. Ela fica vigiando por até 3 horas e consulta o servidor (`GET /api/ar/pendente-desta-maquina`) até o pedido aparecer.
+No fim da configuração, o SynConfig pergunta se deve liberar o inventário. A janela aparece **na sessão do AGR**, depois da troca de usuário, porque o pedido só existe depois que o AGR acessa o Sync a partir da máquina. Ela fica vigiando por até 3 horas e consulta o servidor (`GET /api/ar/pendente-desta-maquina`) até o pedido aparecer.
 
 Se o AGR só acessar no dia seguinte, a liberação pode ser feita pelo painel. Liberar pelo painel também conclui a subtarefa do ClickUp (ver [ClickUp](clickup.md)).
 
@@ -175,13 +175,13 @@ Se o AGR só acessar no dia seguinte, a liberação pode ser feita pelo painel. 
 
 | Rota do SynConfig | O que faz |
 |---|---|
-| `GET /api/ar/estado` | Situação geral: sessão, pendentes da frota, interruptores |
+| `GET /api/ar/estado` | Situação geral: sessão, pendentes de todas as máquinas, interruptores |
 | `GET /api/ar/equipamentos` | Pedidos pendentes resumidos (hostname real, MACs, seriais, AR, posto) |
 | `GET /api/ar/equipamento-liberado?maquina_id=` | Se o equipamento desta máquina já está habilitado |
 | `GET /api/ar/agrs` e `GET /api/ar/agr-por-nome?nome=` | Cadastro de AGRs (nome completo, posto, AR). Usado para sugerir o nome na tela do SynConfig e para preencher o posto no chamado do Movidesk. |
 | `GET /api/ar/inventario` | Inventário de equipamentos de uma AR |
 
-Endpoints do sistema da AR usados:
+Endpoints do Sync usados:
 
 | Chamada | Uso |
 |---|---|
@@ -193,13 +193,13 @@ Endpoints do sistema da AR usados:
 
 ## Consumo de rede e interruptores
 
-Em set/2026 foi medido um consumo de 145 GB por dia baixando do sistema da AR. Cerca de 104 GB vinham de um índice com o cadastro inteiro de equipamentos; a lista de pendentes custa cerca de 223 kB por leitura. Hoje as consultas pedem resposta compactada (gzip, cerca de 5,6 vezes menor) e são feitas por AR.
+Em set/2026 foi medido um consumo de 145 GB por dia baixando do Sync. Cerca de 104 GB vinham de um índice com o cadastro inteiro de equipamentos; a lista de pendentes custa cerca de 223 kB por leitura. Hoje as consultas pedem resposta compactada (gzip, cerca de 5,6 vezes menor) e são feitas por AR.
 
 Dois interruptores, em `/opt/synconfig/cfg/extra.env`:
 
 | Variável | Efeito com valor `0` |
 |---|---|
-| `SYNC_CONSULTAS` | Para **toda** chamada ao sistema da AR, inclusive a renovação da sessão. A sessão vence e não volta sozinha. |
+| `SYNC_CONSULTAS` | Para **toda** chamada ao Sync, inclusive a renovação da sessão. A sessão vence e não volta sozinha. |
 | `SYNC_INDICE_EQUIPAMENTOS` | Para só o índice completo de equipamentos. A liberação continua funcionando. |
 
 Para religar depois de `SYNC_CONSULTAS=0`: tirar a linha do `extra.env`, publicar a API e **carregar uma sessão de Auditor nova** (Etapa 1).
