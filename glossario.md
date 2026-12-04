@@ -6,7 +6,7 @@
 | AGR | Quem atende o titular do certificado na AR. Também é o nome da conta limitada criada na máquina (`AGR-<NOME>`). |
 | Agente | Serviço do Windows (`SyngularID.Agent`) que mantém a máquina em conformidade |
 | AR | Autoridade de Registro |
-| AR EXTERNA | Modo do SynConfig para certificado avulso de AR que não é do grupo |
+| AR EXTERNA | AR que não é CNPJ próprio dos responsáveis legais da SyngularID Tecnologia. A SyngularID não assume a responsabilidade técnica por ela. |
 | Azul-verde | Forma de publicar com dois contêineres que se revezam, sem tirar o serviço do ar |
 | BitLocker | Criptografia de disco do Windows |
 | BRy | Fornecedora do KMS, do PSC e do Hub de assinatura |

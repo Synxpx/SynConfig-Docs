@@ -37,7 +37,7 @@ Na abertura, o aplicativo:
 |---|---|---|
 | Tipo de conta | Sim | **AGR**, **CV** (analista da Central de Verificação, conta `CV-<NOME>`) ou **BACKUP CV** (computador reserva do setor, sem titular; cria a conta `CV-BACKUP`) |
 | Nome do AGR | Sim | Nome completo, com pelo menos 3 palavras. É usado para casar com o cadastro do Sync e com a tarefa do ClickUp. O aplicativo sugere nomes do cadastro conforme você digita. |
-| Autoridade de Registro | Sim | Lista das ARs. **AR EXTERNA** é para certificado avulso: não cria conta, não troca de usuário e sobe só a chave do BitLocker para o Drive. |
+| Autoridade de Registro | Sim | Lista das ARs. **AR EXTERNA** é a AR que não é CNPJ próprio dos responsáveis legais da SyngularID Tecnologia; por isso a SyngularID não assume a responsabilidade técnica por ela. Nesse modo o SynConfig aplica o hardening completo, mas não pede Responsável Técnico, não tira prints, não gera Controle de Serviço, não instala o agente e sobe só a chave do BitLocker para o Drive. |
 | Responsável Técnico | Sim | Responsável Técnico que vai assinar o Controle de Serviço. Se a pré-autorização dele estiver vencida ou ele não assinar hoje, o aplicativo avisa antes de configurar. |
 | Tipo de execução | Sim | **Configuração** ou **Auditoria Pré-Operacional** (ver abaixo) |
 
