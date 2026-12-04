@@ -54,6 +54,6 @@ Medidos em 03/12/2026.
 ## O que continua manual
 
 - A primeira execução em uma máquina nova precisa de um técnico para abrir o SynConfig.
-- O serial do leitor biométrico é impresso no verso do aparelho e não pode ser lido pelo computador. Ele é digitado no momento da configuração.
+- O serial do leitor biométrico existe só na etiqueta do verso do aparelho e não pode ser lido pelo computador. O SynConfig não o coleta; ele é digitado no módulo da extensão de certificados (ver [Extensão do navegador](integracoes/extensao-navegador.md)).
 - A sessão do Sync usada na liberação de inventário nasce de um login com certificado A3 de Auditor, feito numa máquina Windows. Ver [Sync](integracoes/sync.md).
 - Máquina bloqueada pela política de execução do Windows (App Control) precisa de intervenção local.

@@ -68,7 +68,7 @@ A tela mostra o progresso etapa por etapa. A ordem é esta (as etapas de opçõe
 6. Sincronização NTP
 7. Instalando drivers
 8. Prints: INFO, Programas, Licença Windows, Serial, MAC
-9. Evidências do kit biométrico (serial do leitor e fotos)
+9. Fotos do kit biométrico
 10. Controle de Serviço
 11. Compliance de segurança (Firewall, Defender, RDP, Update, UAC)
 12. Energia: placa de rede sempre ligada
@@ -79,9 +79,9 @@ A tela mostra o progresso etapa por etapa. A ordem é esta (as etapas de opçõe
 17. Pergunta de liberação de inventário e conclusão no ClickUp
 18. Troca para a conta do AGR
 
-### Serial do leitor biométrico
+### Fotos do kit biométrico
 
-O número de série do leitor fica impresso numa etiqueta no verso do aparelho. Ele não existe em forma digital: o driver e o Windows não o expõem, então não há como coletá-lo automaticamente. O técnico digita o serial durante a configuração, e o aplicativo pede fotos da frente e do verso do leitor como evidência.
+O SynConfig não pede o número de série do leitor; a etapa só aguarda as fotos. O técnico anexa pelo painel a frente e o verso do leitor e a câmera. Na máquina de CV, que não tem câmera, são só as duas do leitor. A espera dura até 24 horas; seguir sem as fotos exige a senha de execução e fica registrado no relatório.
 
 ### BitLocker
 

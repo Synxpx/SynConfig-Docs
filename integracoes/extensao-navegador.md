@@ -51,7 +51,7 @@ Desde 02/12/2026 (SynConfig 2.2.95), o módulo instalado é o **ExtensionModule 
 
 SHA-256 esperado: `6ad107dd87b97e5e6980b1d0a4353f4ae51062aa2349398fa88ee18700a60c0c`. Se o arquivo não bater, a instalação é recusada. O SynConfig não cai para o endereço oficial do fornecedor.
 
-Motivo: a versão 2.12.4, baixada automaticamente do fornecedor, passou a exigir que o serial do leitor biométrico seja lido pelo computador. Esse serial existe só impresso no verso do aparelho; não há como coletá-lo digitalmente. A 2.10.0 aceita o serial digitado.
+Motivo: a versão 2.12.4, baixada automaticamente do fornecedor, passou a exigir que o serial do leitor biométrico seja lido pelo computador. Esse serial existe só na etiqueta do verso do aparelho; não há como coletá-lo digitalmente. A 2.10.0 permite digitá-lo no módulo. O SynConfig não pede esse serial.
 
 ## Outro produto com nome parecido
 
