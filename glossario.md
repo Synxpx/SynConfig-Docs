@@ -7,8 +7,8 @@
 | Agente | Serviço do Windows (`SyngularID.Agent`) que mantém a máquina em conformidade |
 | AR | Autoridade de Registro |
 | AR EXTERNA | AR que não é CNPJ próprio dos responsáveis legais da SyngularID Tecnologia. A SyngularID não assume a responsabilidade técnica por ela. |
-| Azul-verde | Forma de publicar com dois contêineres que se revezam, sem tirar o serviço do ar |
 | BitLocker | Criptografia de disco do Windows |
+| Blue-green deployment | Forma de publicar com dois contêineres que se revezam, sem tirar o serviço do ar |
 | BRy | Fornecedora do KMS, do PSC e do Hub de assinatura |
 | CAdES / PAdES | Formatos de assinatura digital. PAdES é a assinatura dentro do PDF, com contêiner CAdES. |
 | Certificado de Atributo | Autorização do PSC que permite à aplicação assinar em nome do titular sem repetir o QR Code |

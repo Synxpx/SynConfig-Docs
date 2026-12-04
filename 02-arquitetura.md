@@ -58,7 +58,7 @@ Além do serviço, existe um watchdog: a tarefa agendada `SyngularID Watchdog`. 
 
 | Contêiner | Imagem | Porta | Papel |
 |---|---|---|---|
-| `synconfig-api` ou `synconfig-api-b` | `synconfig-api-img` | 8080 ou 8081 (rede do host) | API. Os dois nomes se alternam a cada publicação (azul-verde). |
+| `synconfig-api` ou `synconfig-api-b` | `synconfig-api-img` | 8080 ou 8081 (rede do host) | API. Os dois nomes se alternam a cada publicação (blue-green deployment). |
 | `synconfig-panel` | `synconfig-panel` | 3000 | Painel web. |
 | `synconfig-redis` | `redis:7-alpine` | interna | Avisos em tempo real entre os workers da API, cache de consultas, métricas de desempenho. |
 | `synconfig-gotenberg` | `gotenberg/gotenberg:8` | 127.0.0.1:3010 | Conversão de DOCX e HTML para PDF. Não é exposto. |

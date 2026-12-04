@@ -42,7 +42,7 @@ O Tailscale SSH pode pedir uma confirmação no navegador na primeira conexão d
 ./servidor/publicar_api.sh
 ```
 
-Rodado da máquina de desenvolvimento, na raiz do repositório. A publicação é **azul-verde**: o servidor tem dois contêineres possíveis (`synconfig-api` na 8080 e `synconfig-api-b` na 8081) e eles se revezam.
+Rodado da máquina de desenvolvimento, na raiz do repositório. A publicação é **blue-green deployment**: o servidor tem dois contêineres possíveis (`synconfig-api` na 8080 e `synconfig-api-b` na 8081) e eles se revezam.
 
 1. Valida a sintaxe dos arquivos Python localmente;
 2. Envia `main.py` e os módulos para o servidor;
@@ -88,7 +88,7 @@ python servidor/definir_variavel_extra.py NOME valor
 
 ## Publicar o painel
 
-O painel não é azul-verde; a troca causa uma interrupção curta.
+O painel não usa blue-green deployment; a troca causa uma interrupção curta.
 
 ```
 cd /home/nc/synconfig-panel
