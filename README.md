@@ -49,7 +49,6 @@ Esta documentação cobre o sistema inteiro: o aplicativo, o agente, o servidor,
 
 - Senhas, tokens e chaves. Esta documentação diz **onde** cada segredo fica e **quem** o usa, nunca o valor. Ver [Segurança](10-seguranca.md).
 - A extensão de atendimento pelo WhatsApp, que é um projeto separado.
-- O documento de análise de custos para a AWS (set/2026) continua disponível em [historico/2026-09-analise-aws](historico/2026-09-analise-aws/README.md). Os números dele são da época e não foram atualizados.
 
 ## Contato
 
