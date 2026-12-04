@@ -13,7 +13,7 @@ O SynConfig instala o agente no fim da configuração (exceto em AR EXTERNA). N�
 | Executável | `C:\Program Files\SyngularID\Agent\SyngularAgent.exe` |
 | Serviço | `SyngularID.Agent`, LocalSystem, início automático |
 | Log | `C:\Program Files\SyngularID\Agent\log_execucao.txt` |
-| Vigia | Tarefa agendada a cada 10 minutos |
+| Watchdog | Tarefa agendada `SyngularID Watchdog`, a cada 10 minutos |
 
 Conferir se está rodando (PowerShell como administrador):
 
@@ -61,7 +61,7 @@ A partir do agente 2.0.242, políticas de senha, auditoria, log de eventos e pro
 | `uac` | UAC ligado |
 | `windows_update` | Atualizações automáticas ligadas |
 | `logon` | Políticas de logon |
-| `bitlocker` | Proteção ligada. Se estiver suspensa, religa. Se o disco estiver sem criptografia e houver TPM, inicia a criptografia e envia a chave nova ao servidor. |
+| `bitlocker` | Proteção ligada. Se estiver suspensa, reativa. Se o disco estiver sem criptografia e houver TPM, inicia a criptografia e envia a chave nova ao servidor. |
 | `admin_builtin` | Conta Administrador interna desativada (identificada pelo SID, vale em qualquer idioma) |
 | `camera_virtual` | Nenhuma câmera virtual instalada |
 | `energia` | Placa de rede sem economia de energia, plano de energia |
@@ -114,7 +114,7 @@ O servidor aceita só ações de uma lista fixa (`ACOES_VALIDAS` em `main.py`). 
 | `forcar_atualizacao` | Atualiza o agente agora | gerência |
 | `gpupdate` | `gpupdate /force` | gerência |
 | `religar_bitlocker` | Retoma a proteção do BitLocker | gerência |
-| `reparar_defender` | Religa os serviços e a proteção do Defender | gerência |
+| `reparar_defender` | Reativa os serviços e a proteção do Defender | gerência |
 | `desinstalar_av_terceiros` | Remove antivírus de terceiros | gerência |
 | `desbloquear_agr` / `desbloquear_pc_admin` | Desbloqueia a conta | gerência |
 | `desbloquear_usuario`, `ativar_usuario`, `desativar_usuario` | Mesma coisa para qualquer conta | gerência |
@@ -140,18 +140,18 @@ O servidor aceita só ações de uma lista fixa (`ACOES_VALIDAS` em `main.py`). 
 
 Ao pedir a desinstalação pelo painel, o registro da máquina só sai do inventário depois que o agente confirma a remoção **e** para de responder. Assim, uma máquina desligada não é confundida com uma máquina desinstalada.
 
-## Vigia
+## Watchdog
 
-A tarefa agendada vigia roda a cada 10 minutos, independente do serviço:
+A tarefa agendada `SyngularID Watchdog` roda a cada 10 minutos, independente do serviço:
 
-- informa o servidor que a máquina está ligada (`POST /api/agente/vigia`);
-- se o serviço do agente estiver parado, religa; se o executável sumiu, reinstala.
+- envia um heartbeat ao servidor (`POST /api/agente/vigia`);
+- se o serviço do agente estiver parado, reinicia; se o executável não existir, reinstala.
 
-Com isso o painel mostra, para máquina sem sinal do agente:
+Com isso o painel mostra, para máquina sem heartbeat do agente:
 
 | Diagnóstico | Significado |
 |---|---|
-| `agente_parado` | O vigia falou depois do último sinal do agente: a máquina está ligada e o agente não responde |
-| `verificando` | O agente calou há pouco e o vigia ainda não passou |
-| `desligado` | Nem agente nem vigia falaram |
-| `sem_vigia` | Máquina com agente antigo, sem vigia |
+| `agente_parado` | O watchdog enviou heartbeat depois do último do agente: a máquina está ligada e o agente não responde |
+| `verificando` | O agente parou de enviar heartbeat há pouco e o watchdog ainda não executou |
+| `desligado` | Sem heartbeat do agente nem do watchdog |
+| `sem_vigia` | Agente em versão anterior ao watchdog |

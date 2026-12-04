@@ -175,7 +175,7 @@ Se o AGR só acessar no dia seguinte, a liberação pode ser feita pelo painel. 
 
 | Rota do SynConfig | O que faz |
 |---|---|
-| `GET /api/ar/estado` | Situação geral: sessão, pendentes de todas as máquinas, interruptores |
+| `GET /api/ar/estado` | Situação geral: sessão, pendentes de todas as máquinas, flags de configuração |
 | `GET /api/ar/equipamentos` | Pedidos pendentes resumidos (hostname real, MACs, seriais, AR, posto) |
 | `GET /api/ar/equipamento-liberado?maquina_id=` | Se o equipamento desta máquina já está habilitado |
 | `GET /api/ar/agrs` e `GET /api/ar/agr-por-nome?nome=` | Cadastro de AGRs (nome completo, posto, AR). Usado para sugerir o nome na tela do SynConfig e para preencher o posto no chamado do Movidesk. |
@@ -191,11 +191,11 @@ Endpoints do Sync usados:
 | `PUT /api/equipments/{id}` | Habilitar |
 | `GET /api/registration-authorities` | Lista das ARs, para filtrar as nossas |
 
-## Consumo de rede e interruptores
+## Consumo de rede e flags de configuração
 
 Em set/2026 foi medido um consumo de 145 GB por dia baixando do Sync. Cerca de 104 GB vinham de um índice com o cadastro inteiro de equipamentos; a lista de pendentes custa cerca de 223 kB por leitura. Hoje as consultas pedem resposta compactada (gzip, cerca de 5,6 vezes menor) e são feitas por AR.
 
-Dois interruptores, em `/opt/synconfig/cfg/extra.env`:
+Duas flags, em `/opt/synconfig/cfg/extra.env`:
 
 | Variável | Efeito com valor `0` |
 |---|---|

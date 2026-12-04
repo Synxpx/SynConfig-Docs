@@ -18,7 +18,7 @@ Neste artigo você vai ver como o sistema controla quem pode fazer o quê e onde
 | Escrita | Dentro do `SynConfig.exe` e do agente | Só o que diz respeito à própria máquina |
 | Leitura | Servidor do painel | Consultar |
 | Gerenciamento | Servidor do painel | Ações remotas da lista fixa, liberar inventário, apagar máquina |
-| Administrador (2) | Trabalhador da assinatura, equipe de T.I. | Tudo |
+| Administrador (2) | Worker de assinatura, equipe de T.I. | Tudo |
 
 As chaves ficam nas variáveis de ambiente do contêiner da API e nunca são devolvidas por nenhuma rota. O navegador do painel não recebe nenhuma delas: ele fala com o servidor do painel, que fala com a API. Para o canal em tempo real, o navegador recebe um token próprio de 5 minutos (`POST /api/realtime/token`).
 
@@ -65,13 +65,13 @@ A chave mestra do `segredo.py` protege o banco e os backups. Quem tem acesso ao 
 | Endereço do manifesto | Só administrador pode trocar (`%ProgramFiles%\SyngularID\update_url.txt`) |
 | Subcomando desconhecido | Recusado. Um erro de digitação não dispara uma configuração. |
 | Pré-autorização de programas | Hash SHA-256 conferido a cada abertura; pasta do programa sem permissão de escrita para usuários comuns no modo administrador |
-| Atualizador vigiado | Só executa instalador com assinatura válida do fornecedor cadastrado, uma vez por arquivo |
+| Atualização automática | Só executa instalador com assinatura válida do fornecedor cadastrado, uma vez por arquivo |
 | Documentos sensíveis | Chave do BitLocker e senha do AnyDesk nunca passam por conversor público |
 
 ## Log administrativo
 
 Tabela `auditoria`, exibida na seção **Auditoria** do painel. Colunas: `quando`, `usuario`, `ip`, `acao`, `alvo`, `detalhe`, `metodo`, `rota`, `user_agent`, `ip_proxy`, `token_tipo`, `origem`, `params`.
 
-Ficam fora do log administrativo (continuam no `requests.log`): a consulta periódica dos agentes, o console interativo, a espera do trabalhador de assinatura e as chamadas da extensão de atendimento pelo WhatsApp.
+Ficam fora do log administrativo (continuam no `requests.log`): a consulta periódica dos agentes, o console interativo, o long polling do worker de assinatura e as chamadas da extensão de atendimento pelo WhatsApp.
 
 Retenção de logs e evidências combinada com a BRy: 90 dias.

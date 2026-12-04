@@ -47,7 +47,7 @@ Se não resolver, puxe o log em `C:\Program Files\SyngularID\Agent\log_execucao.
 
 **Sintoma:** `update_download.pronto = true` no estado da máquina, versão antiga continua.
 
-**Causa provável:** o serviço travou no meio do ciclo. O vigia religa serviço parado, mas não serviço travado.
+**Causa provável:** o serviço travou no meio do ciclo. O watchdog reinicia serviço parado, mas não detecta serviço travado.
 
 **O que fazer:** reiniciar o serviço (acima). A troca é aplicada na subida.
 

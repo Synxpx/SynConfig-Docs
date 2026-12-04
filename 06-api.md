@@ -22,7 +22,7 @@ Toda chamada protegida leva o cabeçalho `x-api-key`. Existem cinco chaves, com 
 | Escrita | `API_KEY_WRITE` | SynConfig e agente (vai dentro do executável) | Registrar a própria máquina, enviar estado, buscar e responder comandos, enviar documento para assinatura. **Não lê dados de outras máquinas.** |
 | Leitura | `API_KEY_READ` | Painel | Consultar inventário, filas, log |
 | Gerenciamento | `API_KEY_MANAGE` | Painel | Ações remotas, apagar máquina, liberar inventário, gerar Controles |
-| Administrador | `API_KEY_ADMIN`, `API_KEY_ADMIN2` | Trabalhador da assinatura, scripts de publicação, equipe de T.I. | Tudo, inclusive publicar versão, alterar configuração remota, comando arbitrário e carregar a sessão de Auditor |
+| Administrador | `API_KEY_ADMIN`, `API_KEY_ADMIN2` | Worker de assinatura, scripts de publicação, equipe de T.I. | Tudo, inclusive publicar versão, alterar configuração remota, comando arbitrário e carregar a sessão de Auditor |
 
 Cada nível acima aceita as chaves dos níveis mais altos, com uma exceção deliberada: **a chave de escrita nunca lê dados do painel**. Ela está dentro do `SynConfig.exe`, que é público, e com ela qualquer pessoa leria a frota inteira.
 
@@ -128,13 +128,13 @@ Organizadas por assunto. Coluna **Nível**: E = escrita, L = leitura, G = gerenc
 |---|---|---|---|
 | WS | `/api/agente/ws?maquina_id=` | E | Canal de aviso de comandos |
 | POST | `/api/heartbeat` | E | Estado de conformidade |
-| POST | `/api/agente/vigia` | E | Sinal do vigia |
+| POST | `/api/agente/vigia` | E | Heartbeat do watchdog |
 | POST | `/api/agente/token` | E | Emite o token da máquina (uma vez; 409 se já existir) |
 | DELETE | `/api/agente/token/{maquina_id}` | G | Apaga o token (agente reinstalado) |
 | GET | `/api/agente/tokens/adocao` | L | Quantas máquinas ativas já têm token |
 | GET | `/api/agente/comandos/{maquina_id}` | E | Comandos pendentes |
 | POST | `/api/agente/comandos/{id}/resultado` | E | Resultado de um comando |
-| GET | `/api/vigia/orfas` | L | Máquinas ligadas com o agente calado |
+| GET | `/api/vigia/orfas` | L | Máquinas ligadas com o agente sem heartbeat |
 | GET | `/api/config` | E | Configuração remota |
 | PUT | `/api/config` | A | Altera a configuração remota |
 
@@ -169,10 +169,10 @@ Organizadas por assunto. Coluna **Nível**: E = escrita, L = leitura, G = gerenc
 | POST | `/api/assinatura/enviar` | E | Envia PDF para a fila |
 | GET | `/api/assinatura/fila` | L | Situação do assinador, da fila e da geração de PDF |
 | POST | `/api/assinatura/fila/pausar` e `/retomar` | G | Pausa e retoma |
-| GET | `/api/assinatura/pendentes` | A | Trabalhador busca o que assinar |
-| GET | `/api/assinatura/aguardar` | A | Trabalhador espera trabalho novo |
-| POST | `/api/assinatura/estado` | A | Trabalhador informa se consegue assinar e até quando |
-| POST | `/api/assinatura/{id}/resultado` | A | Trabalhador devolve o assinado |
+| GET | `/api/assinatura/pendentes` | A | O worker busca o que assinar |
+| GET | `/api/assinatura/aguardar` | A | O worker aguarda novos itens (long polling) |
+| POST | `/api/assinatura/estado` | A | O worker informa se consegue assinar e até quando |
+| POST | `/api/assinatura/{id}/resultado` | A | O worker devolve o PDF assinado |
 | GET | `/api/assinatura/{id}/arquivo` | L | Baixa o assinado |
 | GET | `/api/assinatura/{id}/arquivo-maquina` | E | A máquina baixa o próprio Controle assinado |
 | GET | `/api/assinatura/{id}/docnuvem-maquina` | E | A máquina pergunta se o Controle chegou ao Docnuvem |

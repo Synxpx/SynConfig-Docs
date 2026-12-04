@@ -110,7 +110,7 @@ Aba própria. Serve para que o AGR, sem senha de administrador, abra um programa
 
 Se o programa continuar pedindo senha (caso de programas que pedem elevação por conta própria, como o Veyon Configurator), use **"Ainda pede senha?"**. O modo administrador cria uma tarefa agendada que abre o programa como SYSTEM na tela do AGR. O executável é conferido pelo hash SHA-256 a cada abertura; se o programa for atualizado, é preciso pré-autorizar de novo. Esse modo leva cerca de 10 segundos para abrir o programa e não serve para programas que guardam dados no perfil do usuário.
 
-## Atualizador vigiado
+## Atualização automática
 
 Aba própria. Para programas cujo atualizador pede UAC a cada versão (por exemplo, o atualizador da Alterdata). O técnico informa a pasta onde o instalador aparece e o fornecedor que assina o instalador. O agente passa a executar como SYSTEM os instaladores daquela pasta que tenham assinatura válida daquele fornecedor, uma vez por arquivo.
 

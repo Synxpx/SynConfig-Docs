@@ -58,7 +58,7 @@ Para trocar a imagem (por exemplo, com pacote Python novo): `SYNCONFIG_IMAGEM=<r
 
 ### Variáveis extras
 
-Valores que não podem ficar no código (tokens de terceiros, interruptores) ficam em `/opt/synconfig/cfg/extra.env`, no formato `NOME=valor`. Para alterar sem abrir o arquivo à mão:
+Valores que não podem ficar no código (tokens de terceiros, flags de configuração) ficam em `/opt/synconfig/cfg/extra.env`, no formato `NOME=valor`. Para alterar sem abrir o arquivo à mão:
 
 ```
 python servidor/definir_variavel_extra.py NOME valor
@@ -70,7 +70,7 @@ python servidor/definir_variavel_extra.py NOME valor
 | `CLICKUP_TOKEN`, `CLICKUP_TOKENS_RT` | ClickUp |
 | `AGENDA_APELIDOS` | Pares de e-mail da agenda que não casam por nome |
 | `MOVIDESK_MODO`, `MOVIDESK_MINUTOS_MINIMO`, `MOVIDESK_SOLICITANTE_SEM_AGENDA` | Movidesk |
-| `SYNC_CONSULTAS`, `SYNC_INDICE_EQUIPAMENTOS` | Interruptores do Sync |
+| `SYNC_CONSULTAS`, `SYNC_INDICE_EQUIPAMENTOS` | Flags de configuração do Sync |
 | `AGENTE_TOKEN_MODO` | `aprender`, `exigir` ou `desligado` (token por máquina) |
 | `CONVERSOR_TOKEN` | Rota de conversão com token na URL |
 | `SYNNUVEM_*` | BRy Hub e PSC |
@@ -139,7 +139,7 @@ Restauração simulada a partir do Drive feita e aprovada em 17/08/2026.
 O procedimento completo está no repositório, em `servidor/QUANDO_A_FROTA_FICA_SEM_SERVIDOR.md`. Resumo:
 
 1. **O nó está de pé?** `tailscale status --json --peers=false` precisa mostrar `"BackendState": "Running"` e `"Online": true`. Se não, vá ao passo 4 do procedimento.
-2. **Rode o vigia à mão:** `bash /home/nc/vigia_funnel.sh` e veja `/home/nc/vigia_funnel.log`. Ele diagnostica, repara e confere. É o mesmo script que o cron roda a cada 5 minutos; ele só repara na segunda falha seguida.
+2. **Execute o health check do Funnel manualmente:** `bash /home/nc/vigia_funnel.sh` e veja `/home/nc/vigia_funnel.log`. O script diagnostica, repara e confere. É o mesmo script que o cron roda a cada 5 minutos; ele só repara na segunda falha seguida.
 3. **Teste de fora, nos dois IPs do Funnel.** Testar pelo nome de dentro do servidor dá 200 falso (o nome resolve pelo tailnet).
 
    ```
@@ -160,7 +160,7 @@ Os agentes guardam o que não conseguiram enviar e tentam de novo. Uma queda de 
 |---|---|---|
 | `estado_host.sh` | 1 min | Grava o estado do Tailscale, do Funnel e dos contêineres num arquivo que a API lê. Assim o painel mostra o que aconteceu durante uma queda assim que o acesso volta. |
 | `caixa-preta.sh` | 1 min | Registra carga, memória e temperatura, para investigar travamentos do servidor |
-| `vigia_funnel.sh` | 5 min | Confere e repara o Funnel |
+| `vigia_funnel.sh` | 5 min | Health check do Funnel, com reparo automático |
 
 ## Ligar depois de queda de energia
 

@@ -17,7 +17,7 @@ Neste artigo você vai ver onde cada parte do sistema roda, como elas se comunic
  │  (C:\Program Files\       │ <────────────> │   │       │       │                  │
  │   SyngularID\Agent)       │                │   │       │       └── Gotenberg      │
  │                           │                │   │       └── Assinador (synconfig-kms)
- │ Tarefa "vigia" (Agendador)│  HTTPS         │   └── PostgreSQL 16 (no host)        │
+ │ Watchdog (Agendador)      │  HTTPS         │   └── PostgreSQL 16 (no host)        │
  └───────────────────────────┘                │ Painel (TanStack Start, porta 3000)  │
                                               └──────────────────────────────────────┘
                                                  │  saídas para terceiros:
@@ -52,7 +52,7 @@ Ao abrir, o SynConfig consulta o manifesto `latest.json`. Se houver versão nova
 | Dados locais | `C:\ProgramData\SyngularID\` (`maquina.json`, pré-autorizações, marcas de controle) |
 | Token próprio | `C:\Program Files\SyngularID\Agent\agente.token` (acesso só de SYSTEM e Administradores) |
 
-Além do serviço, existe uma tarefa agendada chamada **vigia**. Ela roda a cada 10 minutos, fora do agente, avisa o servidor que a máquina está ligada e religa ou reinstala o serviço se ele tiver parado. Com isso o painel consegue separar "máquina desligada" de "agente parado".
+Além do serviço, existe um watchdog: a tarefa agendada `SyngularID Watchdog`. Ela roda a cada 10 minutos, fora do processo do agente, envia um heartbeat ao servidor e reinicia ou reinstala o serviço se ele tiver parado. Com isso o painel consegue separar "máquina desligada" de "agente parado".
 
 ## No servidor
 
@@ -99,12 +99,12 @@ O WebSocket leva só o aviso, nunca o comando. Assim o caminho que executa açõ
 |---|---|---|
 | Agente | a cada 30 min | Confere e corrige a conformidade, envia o estado (`POST /api/heartbeat`) |
 | Agente | 1 vez por dia | Lista os programas instalados e periféricos |
-| Agente | a cada 60 s | Confere atualizadores vigiados (ver [Agente](04-agente.md)) |
-| Vigia | a cada 10 min | Sinal de máquina ligada; religa o serviço do agente |
+| Agente | a cada 60 s | Executa a atualização automática de programas de terceiros (ver [Agente](04-agente.md)) |
+| Watchdog | a cada 10 min | Heartbeat da máquina; reinicia o serviço do agente |
 | API | a cada 5 min | Alertas, limpeza de registros antigos, validação de desinstalações, renovação da sessão do Sync |
 | API | contínuo | Fila de assinatura, envio ao Docnuvem e ao Drive, ciclo do Movidesk |
 | Host | 07:00 e 18:00 | Backup do banco com cópia cifrada no Google Drive |
 | Host | 02:00 | Backup local do banco |
-| Host | a cada 5 min | `vigia_funnel.sh`: confere o Funnel e reconecta se ele cair |
+| Host | a cada 5 min | `vigia_funnel.sh`: health check do Funnel, com reconexão automática |
 
 Os laços da API rodam em um worker só por vez. Os quatro workers disputam uma trava do PostgreSQL (`pg_try_advisory_lock`) e só quem pega a trava executa aquela volta.

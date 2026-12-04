@@ -57,16 +57,16 @@ O painel usa uma régua de três estados para a máquina inteira:
 
 ## Máquina offline
 
-Quando o agente não dá sinal, o painel diz o motivo provável, com base no vigia (ver [Agente](04-agente.md#vigia)):
+Quando o agente não dá sinal, o painel diz o motivo provável, com base no heartbeat do watchdog (ver [Agente](04-agente.md#watchdog)):
 
 | Selo | Significado |
 |---|---|
 | Agente parado | A máquina está ligada e o agente não responde. Reiniciar o serviço. |
-| Verificando | O agente calou há pouco. Aguardar. |
-| Desligada | Nem agente nem vigia falaram |
-| Sem vigia | Agente antigo; não dá para distinguir |
+| Verificando | O agente parou de enviar heartbeat há pouco. Aguardar. |
+| Desligada | Sem heartbeat do agente nem do watchdog |
+| Sem watchdog | Agente em versão anterior ao watchdog; não dá para distinguir |
 
-A máquina conta como online se falou nos últimos 120 segundos.
+A máquina conta como online se enviou heartbeat nos últimos 120 segundos.
 
 ## Log administrativo
 

@@ -30,4 +30,4 @@
 | Responsável Técnico | Assina os Controles de Serviço da AR |
 | Sessão de Auditor | Login no Sync com perfil de Auditor, mantido pelo servidor para liberar equipamentos |
 | Sync | Sistema de gestão da AR (`ar.syngularid.com.br`): inventário de equipamentos e cadastro dos AGRs |
-| Vigia | Tarefa agendada que avisa que a máquina está ligada e religa o agente |
+| Watchdog | Tarefa agendada `SyngularID Watchdog`: envia heartbeat da máquina e reinicia o serviço do agente |

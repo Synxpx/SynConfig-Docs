@@ -12,7 +12,7 @@ O fluxo tem 4 etapas:
 
 1. **Pré-autorização** — cada Responsável Técnico autoriza, uma vez por semana, o uso do certificado naquele contêiner.
 2. **Entrada na fila** — a máquina gera o PDF do Controle e o envia ao servidor.
-3. **Assinatura** — o trabalhador da fila assina o PDF com o certificado do Responsável Técnico da AR.
+3. **Assinatura** — o worker da fila assina o PDF com o certificado do Responsável Técnico da AR.
 4. **Publicação** — o PDF assinado vai para o Google Drive e para o Docnuvem.
 
 ## O que é o PKCS#11 e por que ele é usado aqui
@@ -48,7 +48,7 @@ Também não se deve chamar `C_GetMechanismList`: a chamada deixa o módulo em e
 | Acesso à tela | x11vnc + noVNC, atrás da página de login na porta 6081 | É por onde o Responsável Técnico abre o aplicativo para pré-autorizar |
 | Estado do KMS | `/home/rt/.bry` (volume `kms_dados`) | Certificados cadastrados e pré-autorizações. Apagar o volume obriga todos os Responsáveis Técnicos a se cadastrarem de novo. |
 | Assinador | `/opt/assinador` (bind mount de `~/synconfig-kms/assinador`) | Atualiza trocando os arquivos, sem reconstruir a imagem |
-| Trabalhador | `trabalhador.py` | Busca a fila na API e chama o assinador |
+| Worker | `trabalhador.py` | Busca a fila na API e chama o assinador |
 | Limite de processos | `pids_limit: 400` | Ver "Falhas conhecidas" |
 
 O `iniciar.sh` mantém o Xvfb e o x11vnc de pé e fecha janelas de erro do aplicativo que fiquem abertas mais de 5 minutos com a tela fechada.
@@ -67,7 +67,7 @@ O `iniciar.sh` mantém o Xvfb e o x11vnc de pé e fecha janelas de erro do aplic
 4. Autorize o certificado conforme o aplicativo pedir;
 5. Feche a tela. Ela também fecha sozinha após 15 minutos sem uso.
 
-A página mostra até quando cada pré-autorização vale, lendo a tabela `token_assinatura` do banco do KMS (`/home/rt/.bry/cloud/kms/db.db`). O trabalhador envia esse prazo à API a cada ciclo, e o aviso de vencimento aparece no painel e na tela do SynConfig.
+A página mostra até quando cada pré-autorização vale, lendo a tabela `token_assinatura` do banco do KMS (`/home/rt/.bry/cloud/kms/db.db`). O worker envia esse prazo à API a cada ciclo, e o aviso de vencimento aparece no painel e na tela do SynConfig.
 
 Proteções da página: 5 senhas erradas do mesmo IP bloqueiam por 15 minutos; o noVNC passa pela mesma origem e pelo mesmo login (a porta 6080 só escuta em `127.0.0.1`).
 
@@ -117,7 +117,7 @@ O `trabalhador.py` roda dentro do contêiner, a cada 20 segundos (emenda os cicl
 4. Chama `/opt/assinador/assinador` com o PDF e a AR;
 5. Devolve o assinado ou o erro (`POST /api/assinatura/{id}/resultado`).
 
-O trabalhador não guarda estado. Se o contêiner cair, os documentos continuam na fila.
+O worker não guarda estado. Se o contêiner cair, os documentos continuam na fila.
 
 O assinador (`AssinadorCli`, .NET 8, mesmo código da versão de teste para Windows em `assinador/TesteAssinaturaA4`) faz:
 
@@ -159,8 +159,8 @@ A fila pode ser pausada e retomada pelo painel (`POST /api/assinatura/fila/pausa
 
 | Sintoma | Causa | O que fazer |
 |---|---|---|
-| Painel diz "pré-autorização vencida", mas a página 6081 mostra válida | O assinador traduz qualquer `CKR_DEVICE_ERROR` como vencimento | Conferir a tabela `token_assinatura` antes de pedir ao Responsável Técnico para renovar; ver o log do trabalhador |
-| `assinador nao respondeu em 120s` repetido e a tela não abre ("Failed to connect to server") | Janelas de erro do aplicativo acumularam até o limite de processos do contêiner (caso de 17/08/2026, recusa `BRyKMS_214`) | Corrigido: o trabalhador mata o grupo de processos no tempo limite e o vigia fecha janelas antigas. Se voltar, reiniciar o contêiner. |
+| Painel diz "pré-autorização vencida", mas a página 6081 mostra válida | O assinador traduz qualquer `CKR_DEVICE_ERROR` como vencimento | Conferir a tabela `token_assinatura` antes de pedir ao Responsável Técnico para renovar; ver o log do worker |
+| `assinador nao respondeu em 120s` repetido e a tela não abre ("Failed to connect to server") | Janelas de erro do aplicativo acumularam até o limite de processos do contêiner (caso de 17/08/2026, recusa `BRyKMS_214`) | Corrigido: o worker mata o grupo de processos no tempo limite e uma rotina periódica fecha as janelas de erro antigas. Se voltar, reiniciar o contêiner. |
 | Tela preta na página 6081 | Janela minimizada, sem barra de tarefas para trazer de volta | Botão **"Trazer a janela de volta"** na página |
 | Documento abre como válido em um validador e com cadeia incompleta em outro | Cadeia não embutida (versões antigas) | Corrigido em 02/09/2026 |
 | Todo Responsável Técnico precisou pré-autorizar de novo sem motivo aparente | Hostname ou `machine-id` do contêiner mudaram | Nunca alterar os dois; publicar com `./servidor/publicar_assinador.sh` |
