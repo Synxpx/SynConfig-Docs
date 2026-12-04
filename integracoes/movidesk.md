@@ -6,6 +6,8 @@ Atualizado em 03/12/2026
 
 Cada configuração pode gerar um chamado no Movidesk, aberto e concluído **em nome do Responsável Técnico** da configuração, com o tempo apontado. O técnico não precisa abrir o Movidesk.
 
+**Tipo de integração:** não oficial. O Movidesk tem API pública, mas a integração usa a interface web, pelo motivo abaixo. Mudanças na interface do Movidesk podem interromper a integração sem aviso.
+
 A integração usa a própria interface web do Movidesk (login com e-mail e senha do Responsável Técnico), porque a ação e o tempo precisam sair no nome dele. O módulo é `servidor/api/movidesk.py`.
 
 ## Etapa 1 — Pergunta na máquina

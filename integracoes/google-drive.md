@@ -6,6 +6,8 @@ Atualizado em 03/12/2026
 
 O Google Drive guarda a pasta de evidências de cada máquina e uma via do Controle de Serviço assinado. O painel mostra esses arquivos sem que o usuário precise de conta Google: o servidor busca no Drive e repassa.
 
+**Tipo de integração:** API oficial do Google Drive (v3), autenticada por OAuth 2.0.
+
 Há dois clientes do Drive, com permissões diferentes:
 
 | Cliente | Onde | Escopo OAuth | Pode |

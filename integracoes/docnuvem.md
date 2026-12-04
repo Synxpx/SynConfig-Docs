@@ -6,6 +6,8 @@ Atualizado em 03/12/2026
 
 O Docnuvem (`https://certificaminas.docnuvem.com.br`) é o sistema de gestão documental onde as ARs guardam as evidências cobradas na auditoria. O SynConfig grava nele dois tipos de documento:
 
+**Tipo de integração:** não oficial. O Docnuvem não tem API pública; a integração reproduz as requisições da interface web. Mudanças do lado do Docnuvem podem interromper a integração sem aviso, por isso todo envio é conferido listando a pasta depois.
+
 | O quê | Onde |
 |---|---|
 | Controle de Serviço assinado | `<AR> / MANUTENÇÃO DE EQUIPAMENTOS - TI / <ano> / <tipo de Controle>` |

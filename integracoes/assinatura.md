@@ -6,6 +6,8 @@ Atualizado em 03/12/2026
 
 Todo Controle de Serviço precisa sair assinado pelo Responsável Técnico da AR. O Responsável Técnico usa um certificado A3 ICP-Brasil guardado em nuvem, no KMS da BRy (PSC Syngular). O certificado nunca sai do KMS: quem assina recebe só o resultado da operação com a chave privada.
 
+**Tipo de integração:** não oficial. O servidor usa o módulo PKCS#11 do aplicativo de mesa da BRy, num contêiner com tela virtual, um uso que o fornecedor não prevê. Uma atualização do aplicativo pode interromper a assinatura.
+
 Hoje a assinatura é feita no servidor, sem ninguém clicar nada, por um caminho que o fornecedor não previu para servidor: o **módulo PKCS#11 do aplicativo de mesa da BRy** (Syngular App Desktop), rodando dentro de um contêiner Linux com uma tela virtual. Este guia explica esse caminho em detalhe, porque ele tem três exigências fora do comum, e mostra a troca prevista para a API do BRy Hub.
 
 O fluxo tem 4 etapas:

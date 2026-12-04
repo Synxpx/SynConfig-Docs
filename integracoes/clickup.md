@@ -6,6 +6,8 @@ Atualizado em 03/12/2026
 
 Cada solicitação de configuração chega no ClickUp (workspace CBSY) como uma tarefa com o nome do AGR no título e subtarefas. Duas delas interessam ao SynConfig:
 
+**Tipo de integração:** API oficial do ClickUp (REST v2), autenticada por token.
+
 | Subtarefa | De quem |
 |---|---|
 | "Realizar configuração da máquina" (ou "Realizar nova configuração") | T.I. — o SynConfig conclui |
