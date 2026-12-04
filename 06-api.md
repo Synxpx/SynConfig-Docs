@@ -181,7 +181,7 @@ Organizadas por assunto. Coluna **Nível**: E = escrita, L = leitura, G = gerenc
 | POST | `/api/assinatura/docnuvem-reenfileirar` | G | Devolve à fila do Docnuvem |
 | POST | `/api/assinatura/{id}/drive-dispensar` e `/drive-reativar` | G | Dispensa a pasta do Drive |
 | GET | `/api/responsaveis-tecnicos` | L | Responsáveis Técnicos que podem assinar |
-| GET | `/api/rt/situacao` | qualquer | O Responsável Técnico assina hoje? |
+| GET | `/api/rt/situacao` | qualquer | Situação da pré-autorização do Responsável Técnico |
 | POST | `/api/converter/forms/{rota}` | E | Conversão de PDF (ver [Conversor](integracoes/conversor-pdf.md)) |
 
 ### Software e limpeza
